@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Curriculum Activity and Attendance App</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <h2>Smart Curriculum</h2>
+
+            <span>Activity & Attendance</span>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active" onclick="loadPage('home')">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </li>
+
+            <li class="dropdown">
+
+                <div class="dropdown-title">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                    Students
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul>
+
+                    <li onclick="loadPage('students')">
+
+                        Add Student
+
+                    </li>
+
+                    <li>
+
+                        Student List
+
+                    </li>
+
+                    <li>
+
+                        Search Student
+
+                    </li>
+
+                    <li>
+
+                        Student Profile
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+            <li class="dropdown">
+
+                <div class="dropdown-title">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Attendance
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul>
+
+                    <li onclick="loadPage('attendance')">
+
+                        Mark Attendance
+
+                    </li>
+
+                    <li>
+
+                        Daily Attendance
+
+                    </li>
+
+                    <li>
+
+                        Monthly Attendance
+
+                    </li>
+
+                    <li>
+
+                        Attendance Reports
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+            <li class="dropdown">
+
+                <div class="dropdown-title">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    Activities
+
+                    <i class="fa-solid fa-chevron-down arrow"></i>
+
+                </div>
+
+                <ul>
+
+                    <li onclick="loadPage('activities')">
+
+                        Sports
+
+                    </li>
+
+                    <li>
+
+                        NSS
+
+                    </li>
+
+                    <li>
+
+                        NCC
+
+                    </li>
+
+                    <li>
+
+                        Workshops
+
+                    </li>
+
+                    <li>
+
+                        Seminars
+
+                    </li>
+
+                    <li>
+
+                        Cultural Events
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+            <li onclick="loadPage('faculty')">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+                Faculty
+
+            </li>
+
+            <li onclick="loadPage('curriculum')">
+
+                <i class="fa-solid fa-book"></i>
+
+                Curriculum
+
+            </li>
+
+            <li onclick="loadPage('results')">
+
+                <i class="fa-solid fa-square-poll-vertical"></i>
+
+                Results
+
+            </li>
+
+            <li onclick="loadPage('timetable')">
+
+                <i class="fa-solid fa-clock"></i>
+
+                Timetable
+
+            </li>
+
+            <li onclick="loadPage('notices')">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Notice Board
+
+            </li>
+
+            <li onclick="loadPage('reports')">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Reports
+
+            </li>
+
+            <li onclick="loadPage('settings')">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <!-- Top Navbar -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <input type="text" placeholder="Search Students, Faculty, Subjects...">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </div>
+
+            <div class="top-icons">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <i class="fa-regular fa-envelope"></i>
+
+                <div class="profile">
+
+                    <img src="images/profile.png">
+
+                    <span>Administrator</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dynamic Content -->
+
+        <main id="content">
+            <!-- Dashboard Home -->
+
+<section class="dashboard">
+
+    <h1>Dashboard</h1>
+
+    <p class="welcome">
+        Welcome to Smart Curriculum Activity and Attendance App
+    </p>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card blue">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h3>Total Students</h3>
+            <h2 id="studentCount">0</h2>
+        </div>
+
+        <div class="card green">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Present Today</h3>
+            <h2 id="presentCount">0</h2>
+        </div>
+
+        <div class="card red">
+            <i class="fa-solid fa-user-xmark"></i>
+            <h3>Absent Today</h3>
+            <h2 id="absentCount">0</h2>
+        </div>
+
+        <div class="card orange">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Attendance</h3>
+            <h2 id="attendancePercent">0%</h2>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="section">
+
+        <h2>Quick Actions</h2>
+
+        <div class="quick-actions">
+
+            <button onclick="loadPage('students')">
+                <i class="fa-solid fa-user-plus"></i>
+                Add Student
+            </button>
+
+            <button onclick="loadPage('attendance')">
+                <i class="fa-solid fa-calendar-check"></i>
+                Mark Attendance
+            </button>
+
+            <button onclick="loadPage('activities')">
+                <i class="fa-solid fa-trophy"></i>
+                Activities
+            </button>
+
+            <button onclick="loadPage('results')">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                Results
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Grid -->
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+
+            <h2>Today's Notices</h2>
+
+            <ul>
+
+                <li>📢 Internal Exam starts next Monday.</li>
+
+                <li>📢 NSS Meeting at 2 PM.</li>
+
+                <li>📢 Placement Training Registration Open.</li>
+
+                <li>📢 Workshop on Artificial Intelligence.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Upcoming Activities</h2>
+
+            <ul>
+
+                <li>🏆 Sports Meet</li>
+
+                <li>🎭 Cultural Fest</li>
+
+                <li>💻 Hackathon</li>
+
+                <li>🎤 Technical Symposium</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Student Overview -->
+
+    <div class="table-section">
+
+        <h2>Student Overview</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Status</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+            </thead>
+
+            <tbody id="studentTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+© 2026 Smart Curriculum Activity and Attendance App | College ERP System
+
+</footer>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

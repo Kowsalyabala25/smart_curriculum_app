@@ -1,0 +1,109 @@
+<section class="dashboard">
+
+    <h1>Dashboard</h1>
+
+    <p class="welcome">
+        Welcome to Smart Curriculum Activity and Attendance App
+    </p>
+
+    <div class="cards">
+
+        <div class="card blue">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h3>Total Students</h3>
+            <h2 id="studentCount">0</h2>
+        </div>
+
+        <div class="card green">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Present Today</h3>
+            <h2 id="presentCount">0</h2>
+        </div>
+
+        <div class="card red">
+            <i class="fa-solid fa-user-xmark"></i>
+            <h3>Absent Today</h3>
+            <h2 id="absentCount">0</h2>
+        </div>
+
+        <div class="card orange">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Attendance %</h3>
+            <h2 id="attendancePercent">0%</h2>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="quick-actions">
+
+        <button onclick="loadPage('students')">
+            ➕ Add Student
+        </button>
+
+        <button onclick="loadPage('attendance')">
+            ✅ Attendance
+        </button>
+
+        <button onclick="loadPage('activities')">
+            🏆 Activities
+        </button>
+
+        <button onclick="loadPage('results')">
+            📊 Results
+        </button>
+
+    </div>
+
+    <br>
+
+    <div class="panel">
+
+        <h2>Today's Notices</h2>
+
+        <ul>
+
+            <li>📢 Internal Exam starts next Monday</li>
+
+            <li>📢 NSS Meeting at 2 PM</li>
+
+            <li>📢 Placement Registration Open</li>
+
+            <li>📢 AI Workshop this Friday</li>
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <div class="panel">
+
+        <h2>Student Overview</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Status</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="studentTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

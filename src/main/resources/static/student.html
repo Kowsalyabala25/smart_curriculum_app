@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+<h1>Student Dashboard </h1>
+
+<p id="welcome"></p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+let username = localStorage.getItem("username");
+
+document.getElementById("welcome").innerText =
+    "Welcome " + username;
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "/login.html";
+}
+
+</script>
+
+</body>
+</html>

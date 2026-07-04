@@ -1,0 +1,119 @@
+<div class="module-container">
+
+<h2>Reports & Analytics</h2>
+
+<div class="cards">
+
+<div class="card blue">
+<h3>Total Students</h3>
+<h2 id="rTotalStudents">0</h2>
+</div>
+
+<div class="card green">
+<h3>Present</h3>
+<h2 id="rPresent">0</h2>
+</div>
+
+<div class="card red">
+<h3>Absent</h3>
+<h2 id="rAbsent">0</h2>
+</div>
+
+<div class="card orange">
+<h3>Attendance %</h3>
+<h2 id="rAttendance">0%</h2>
+</div>
+
+</div>
+
+<br>
+
+<div class="section">
+
+<h2>Report Actions</h2>
+
+<button onclick="generateReport()">
+Generate Report
+</button>
+
+<button onclick="exportPDF()">
+Export PDF
+</button>
+
+<button onclick="exportExcel()">
+Export Excel
+</button>
+
+</div>
+
+<br>
+
+<div class="panel">
+
+<h2>Summary</h2>
+
+<p id="reportSummary">
+Click "Generate Report" to view analytics.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function generateReport(){
+
+fetch("/students")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let total=data.length;
+
+let present=0;
+
+let absent=0;
+
+data.forEach(s=>{
+
+if(s.status==="Present") present++;
+
+if(s.status==="Absent") absent++;
+
+});
+
+let percent= total==0 ? 0 : ((present/total)*100).toFixed(1);
+
+document.getElementById("rTotalStudents").innerText=total;
+
+document.getElementById("rPresent").innerText=present;
+
+document.getElementById("rAbsent").innerText=absent;
+
+document.getElementById("rAttendance").innerText=percent+"%";
+
+document.getElementById("reportSummary").innerText=
+
+"System has "+total+" students with "+present+
+
+" present and "+absent+" absent. Overall attendance is "+percent+"%.";
+
+});
+
+}
+
+function exportPDF(){
+
+alert("PDF Export feature will be added later");
+
+}
+
+function exportExcel(){
+
+alert("Excel Export feature will be added later");
+
+}
+
+</script>

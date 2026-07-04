@@ -1,0 +1,229 @@
+<div class="module-container">
+
+<h2>Student Results Management</h2>
+
+<div class="student-form">
+
+<input type="text" id="rollNo" placeholder="Roll No">
+
+<input type="text" id="studentName" placeholder="Student Name">
+
+<input type="number" id="mark1" placeholder="Subject 1">
+
+<input type="number" id="mark2" placeholder="Subject 2">
+
+<input type="number" id="mark3" placeholder="Subject 3">
+
+<input type="number" id="mark4" placeholder="Subject 4">
+
+<input type="number" id="mark5" placeholder="Subject 5">
+
+<button onclick="addResult()">
+
+Publish Result
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="text"
+id="searchResult"
+placeholder="Search Student..."
+onkeyup="searchResult()">
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Total</th>
+
+<th>Percentage</th>
+
+<th>Grade</th>
+
+<th>Result</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="resultTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let resultList=[];
+
+function addResult(){
+
+let m1=Number(document.getElementById("mark1").value);
+
+let m2=Number(document.getElementById("mark2").value);
+
+let m3=Number(document.getElementById("mark3").value);
+
+let m4=Number(document.getElementById("mark4").value);
+
+let m5=Number(document.getElementById("mark5").value);
+
+let total=m1+m2+m3+m4+m5;
+
+let percentage=(total/5).toFixed(2);
+
+let grade="";
+
+let result="PASS";
+
+if(percentage>=90){
+
+grade="A+";
+
+}else if(percentage>=80){
+
+grade="A";
+
+}else if(percentage>=70){
+
+grade="B";
+
+}else if(percentage>=60){
+
+grade="C";
+
+}else if(percentage>=50){
+
+grade="D";
+
+}else{
+
+grade="F";
+
+result="FAIL";
+
+}
+
+let student={
+
+rollNo:document.getElementById("rollNo").value,
+
+name:document.getElementById("studentName").value,
+
+total:total,
+
+percentage:percentage,
+
+grade:grade,
+
+result:result
+
+};
+
+resultList.push(student);
+
+loadResults();
+
+clearResultForm();
+
+}
+
+function loadResults(){
+
+let table=document.getElementById("resultTable");
+
+table.innerHTML="";
+
+resultList.forEach((r,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${r.rollNo}</td>
+
+<td>${r.name}</td>
+
+<td>${r.total}</td>
+
+<td>${r.percentage}%</td>
+
+<td>${r.grade}</td>
+
+<td>${r.result}</td>
+
+<td>
+
+<button onclick="deleteResult(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function deleteResult(index){
+
+resultList.splice(index,1);
+
+loadResults();
+
+}
+
+function clearResultForm(){
+
+document.getElementById("rollNo").value="";
+
+document.getElementById("studentName").value="";
+
+document.getElementById("mark1").value="";
+
+document.getElementById("mark2").value="";
+
+document.getElementById("mark3").value="";
+
+document.getElementById("mark4").value="";
+
+document.getElementById("mark5").value="";
+
+}
+
+function searchResult(){
+
+let input=document.getElementById("searchResult").value.toLowerCase();
+
+let rows=document.querySelectorAll("#resultTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
+
+});
+
+}
+
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Smart App Dashboard</h1>
+
+<p id="welcome"></p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+// show role-based message
+let role = localStorage.getItem("role");
+
+if (role === "admin") {
+    document.getElementById("welcome").innerText = "Welcome Admin 👨‍💼";
+}
+else if (role === "student") {
+    document.getElementById("welcome").innerText = "Welcome Student 🎓";
+}
+else {
+    document.getElementById("welcome").innerText = "Welcome User";
+}
+
+// logout
+function logout() {
+    localStorage.clear();
+    window.location.href = "/login.html";
+}
+</script>
+
+</body>
+</html>

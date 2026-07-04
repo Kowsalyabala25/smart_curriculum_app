@@ -1,0 +1,178 @@
+<div class="module-container">
+
+<h2>Curriculum Management</h2>
+
+<div class="student-form">
+
+<input type="text" id="subjectCode" placeholder="Subject Code">
+
+<input type="text" id="subjectName" placeholder="Subject Name">
+
+<select id="semester">
+
+<option>Semester 1</option>
+<option>Semester 2</option>
+<option>Semester 3</option>
+<option>Semester 4</option>
+<option>Semester 5</option>
+<option>Semester 6</option>
+<option>Semester 7</option>
+<option>Semester 8</option>
+
+</select>
+
+<input type="number" id="credits" placeholder="Credits">
+
+<input type="text" id="faculty" placeholder="Faculty Name">
+
+<button onclick="addSubject()">
+
+Add Subject
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="text"
+id="searchSubject"
+placeholder="Search Subject..."
+onkeyup="searchSubject()">
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Code</th>
+
+<th>Subject</th>
+
+<th>Semester</th>
+
+<th>Credits</th>
+
+<th>Faculty</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="subjectTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let subjectList=[];
+
+function addSubject(){
+
+let subject={
+
+code:document.getElementById("subjectCode").value,
+
+name:document.getElementById("subjectName").value,
+
+semester:document.getElementById("semester").value,
+
+credits:document.getElementById("credits").value,
+
+faculty:document.getElementById("faculty").value
+
+};
+
+subjectList.push(subject);
+
+loadSubjects();
+
+clearSubjects();
+
+}
+
+function loadSubjects(){
+
+let table=document.getElementById("subjectTable");
+
+table.innerHTML="";
+
+subjectList.forEach((s,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${s.code}</td>
+
+<td>${s.name}</td>
+
+<td>${s.semester}</td>
+
+<td>${s.credits}</td>
+
+<td>${s.faculty}</td>
+
+<td>
+
+<button onclick="deleteSubject(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function deleteSubject(index){
+
+subjectList.splice(index,1);
+
+loadSubjects();
+
+}
+
+function clearSubjects(){
+
+document.getElementById("subjectCode").value="";
+
+document.getElementById("subjectName").value="";
+
+document.getElementById("credits").value="";
+
+document.getElementById("faculty").value="";
+
+}
+
+function searchSubject(){
+
+let input=document.getElementById("searchSubject").value.toLowerCase();
+
+let rows=document.querySelectorAll("#subjectTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
+
+});
+
+}
+
+</script>

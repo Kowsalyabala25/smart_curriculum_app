@@ -1,0 +1,179 @@
+<div class="module-container">
+
+<h2>Faculty Management</h2>
+
+<div class="student-form">
+
+<input type="text" id="facultyId" placeholder="Faculty ID">
+
+<input type="text" id="facultyName" placeholder="Faculty Name">
+
+<input type="text" id="facultyDept" placeholder="Department">
+
+<input type="text" id="facultyDesignation" placeholder="Designation">
+
+<input type="email" id="facultyEmail" placeholder="Email">
+
+<input type="text" id="facultyPhone" placeholder="Phone Number">
+
+<button onclick="addFaculty()">
+
+Add Faculty
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="text"
+id="facultySearch"
+placeholder="Search Faculty..."
+onkeyup="searchFaculty()">
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Designation</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="facultyTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let facultyList=[];
+
+function addFaculty(){
+
+let faculty={
+
+id:document.getElementById("facultyId").value,
+
+name:document.getElementById("facultyName").value,
+
+department:document.getElementById("facultyDept").value,
+
+designation:document.getElementById("facultyDesignation").value,
+
+email:document.getElementById("facultyEmail").value,
+
+phone:document.getElementById("facultyPhone").value
+
+};
+
+facultyList.push(faculty);
+
+loadFaculty();
+
+clearFaculty();
+
+}
+
+function loadFaculty(){
+
+let table=document.getElementById("facultyTable");
+
+table.innerHTML="";
+
+facultyList.forEach((f,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${f.id}</td>
+
+<td>${f.name}</td>
+
+<td>${f.department}</td>
+
+<td>${f.designation}</td>
+
+<td>${f.email}</td>
+
+<td>${f.phone}</td>
+
+<td>
+
+<button onclick="deleteFaculty(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function deleteFaculty(index){
+
+facultyList.splice(index,1);
+
+loadFaculty();
+
+}
+
+function clearFaculty(){
+
+document.getElementById("facultyId").value="";
+
+document.getElementById("facultyName").value="";
+
+document.getElementById("facultyDept").value="";
+
+document.getElementById("facultyDesignation").value="";
+
+document.getElementById("facultyEmail").value="";
+
+document.getElementById("facultyPhone").value="";
+
+}
+
+function searchFaculty(){
+
+let input=document.getElementById("facultySearch").value.toLowerCase();
+
+let rows=document.querySelectorAll("#facultyTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
+
+});
+
+}
+
+</script>

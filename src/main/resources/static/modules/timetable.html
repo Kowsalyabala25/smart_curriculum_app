@@ -1,0 +1,169 @@
+<div class="module-container">
+
+<h2>Class Timetable Management</h2>
+
+<div class="student-form">
+
+<input type="text" id="day" placeholder="Day">
+
+<input type="text" id="period" placeholder="Period">
+
+<input type="text" id="subject" placeholder="Subject">
+
+<input type="text" id="faculty" placeholder="Faculty">
+
+<input type="text" id="room" placeholder="Room No">
+
+<button onclick="addTimetable()">
+
+Add Schedule
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="text"
+id="searchTimetable"
+placeholder="Search..."
+onkeyup="searchTimetable()">
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Day</th>
+
+<th>Period</th>
+
+<th>Subject</th>
+
+<th>Faculty</th>
+
+<th>Room</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="timetableTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let timetableList=[];
+
+function addTimetable(){
+
+let schedule={
+
+day:document.getElementById("day").value,
+
+period:document.getElementById("period").value,
+
+subject:document.getElementById("subject").value,
+
+faculty:document.getElementById("faculty").value,
+
+room:document.getElementById("room").value
+
+};
+
+timetableList.push(schedule);
+
+loadTimetable();
+
+clearTimetable();
+
+}
+
+function loadTimetable(){
+
+let table=document.getElementById("timetableTable");
+
+table.innerHTML="";
+
+timetableList.forEach((t,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${t.day}</td>
+
+<td>${t.period}</td>
+
+<td>${t.subject}</td>
+
+<td>${t.faculty}</td>
+
+<td>${t.room}</td>
+
+<td>
+
+<button onclick="deleteTimetable(${index})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function deleteTimetable(index){
+
+timetableList.splice(index,1);
+
+loadTimetable();
+
+}
+
+function clearTimetable(){
+
+document.getElementById("day").value="";
+
+document.getElementById("period").value="";
+
+document.getElementById("subject").value="";
+
+document.getElementById("faculty").value="";
+
+document.getElementById("room").value="";
+
+}
+
+function searchTimetable(){
+
+let input=document.getElementById("searchTimetable").value.toLowerCase();
+
+let rows=document.querySelectorAll("#timetableTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
+
+});
+
+}
+
+</script>

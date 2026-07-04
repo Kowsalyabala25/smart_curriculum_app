@@ -1,0 +1,157 @@
+<div class="module-container">
+
+<h2>Attendance Management</h2>
+
+<div class="student-form">
+
+<input id="attendanceRollNo" placeholder="Roll No">
+
+<select id="attendanceStatus">
+
+<option>Present</option>
+
+<option>Absent</option>
+
+<option>Leave</option>
+
+<option>OD</option>
+
+</select>
+
+<button onclick="markAttendance()">
+
+Mark Attendance
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="text"
+id="attendanceSearch"
+placeholder="Search Student..."
+onkeyup="searchAttendance()">
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="attendanceTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+loadAttendance();
+
+function loadAttendance(){
+
+fetch("/students")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let table=document.getElementById("attendanceTable");
+
+table.innerHTML="";
+
+data.forEach(student=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${student.rollNo}</td>
+
+<td>${student.name}</td>
+
+<td>${student.department}</td>
+
+<td>${student.year}</td>
+
+<td>${student.status}</td>
+
+<td>
+
+<button onclick="fillAttendance('${student.rollNo}')">
+
+Update
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+});
+
+}
+
+function fillAttendance(rollNo){
+
+document.getElementById("attendanceRollNo").value=rollNo;
+
+}
+
+function markAttendance(){
+
+let roll=document.getElementById("attendanceRollNo").value;
+
+let status=document.getElementById("attendanceStatus").value;
+
+alert("Attendance marked for Roll No : "+roll+"\nStatus : "+status);
+
+}
+
+function searchAttendance(){
+
+let input=document.getElementById("attendanceSearch").value.toLowerCase();
+
+let rows=document.querySelectorAll("#attendanceTable tr");
+
+rows.forEach(row=>{
+
+row.style.display=
+
+row.innerText.toLowerCase().includes(input)
+
+? ""
+
+: "none";
+
+});
+
+}
+
+</script>
