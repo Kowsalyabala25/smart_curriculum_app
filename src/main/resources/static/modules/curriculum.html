@@ -1,178 +1,970 @@
-<div class="module-container">
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Curriculum Management</h2>
+<head>
 
-<div class="student-form">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<input type="text" id="subjectCode" placeholder="Subject Code">
+<title>
+Curriculum Management | Smart Curriculum Activity & Attendance App
+</title>
 
-<input type="text" id="subjectName" placeholder="Subject Name">
 
-<select id="semester">
+<link rel="stylesheet" href="../css/curriculum.css">
 
-<option>Semester 1</option>
-<option>Semester 2</option>
-<option>Semester 3</option>
-<option>Semester 4</option>
-<option>Semester 5</option>
-<option>Semester 6</option>
-<option>Semester 7</option>
-<option>Semester 8</option>
 
-</select>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<input type="number" id="credits" placeholder="Credits">
 
-<input type="text" id="faculty" placeholder="Faculty Name">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<button onclick="addSubject()">
+</head>
 
-Add Subject
 
-</button>
+<body>
+
+
+<div class="container">
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>Smart ERP</h2>
 
 </div>
 
-<br>
+
+
+
+<ul>
+
+
+<li onclick="location.href='../dashboard.html'">
+
+<i class="fa-solid fa-gauge"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='students.html'">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Students
+
+</li>
+
+
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Faculty
+
+</li>
+
+
+
+<li onclick="location.href='attendance.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</li>
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-book-open"></i>
+
+Curriculum
+
+</li>
+
+
+
+
+<li onclick="location.href='activities.html'">
+
+<i class="fa-solid fa-trophy"></i>
+
+Activities
+
+</li>
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-column"></i>
+
+Reports
+
+</li>
+
+
+
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</li>
+
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<!-- ================= MAIN ================= -->
+
+
+<div class="main">
+
+
+
+<header>
+
+
+<div class="left">
+
+
+<button id="menuBtn">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+
+
+<h1>
+
+Curriculum Management
+
+</h1>
+
+
+</div>
+
+
+
+
+
+<div class="right">
+
+
+
+<div class="search-box">
+
+
+<i class="fa fa-search"></i>
+
 
 <input
 type="text"
 id="searchSubject"
-placeholder="Search Subject..."
-onkeyup="searchSubject()">
+placeholder="Search Subject...">
 
-<br><br>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Code</th>
-
-<th>Subject</th>
-
-<th>Semester</th>
-
-<th>Credits</th>
-
-<th>Faculty</th>
-
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody id="subjectTable">
-
-</tbody>
-
-</table>
 
 </div>
 
-<script>
 
-let subjectList=[];
 
-function addSubject(){
 
-let subject={
 
-code:document.getElementById("subjectCode").value,
+<button class="addBtn" id="openCurriculumModal">
 
-name:document.getElementById("subjectName").value,
 
-semester:document.getElementById("semester").value,
+<i class="fa-solid fa-plus"></i>
 
-credits:document.getElementById("credits").value,
 
-faculty:document.getElementById("faculty").value
+Add Subject
 
-};
-
-subjectList.push(subject);
-
-loadSubjects();
-
-clearSubjects();
-
-}
-
-function loadSubjects(){
-
-let table=document.getElementById("subjectTable");
-
-table.innerHTML="";
-
-subjectList.forEach((s,index)=>{
-
-table.innerHTML+=`
-
-<tr>
-
-<td>${s.code}</td>
-
-<td>${s.name}</td>
-
-<td>${s.semester}</td>
-
-<td>${s.credits}</td>
-
-<td>${s.faculty}</td>
-
-<td>
-
-<button onclick="deleteSubject(${index})">
-
-Delete
 
 </button>
 
-</td>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+
+<section class="cards">
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="totalSubjects">
+
+0
+
+</h3>
+
+
+<p>
+
+Total Subjects
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-book"></i>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="activeSubjects">
+
+0
+
+</h3>
+
+
+<p>
+
+Active Subjects
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-book-open-reader"></i>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="departmentCount">
+
+0
+
+</h3>
+
+
+<p>
+
+Departments
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-building"></i>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="creditCount">
+
+0
+
+</h3>
+
+
+<p>
+
+Total Credits
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-star"></i>
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ================= ADD CURRICULUM MODAL ================= -->
+
+
+<div class="modal" id="curriculumModal">
+
+
+
+<div class="modal-content">
+
+
+
+<div class="modal-header">
+
+
+<h2>
+
+<i class="fa-solid fa-book-medical"></i>
+
+Add Subject
+
+</h2>
+
+
+
+
+<span class="close" id="closeCurriculumModal">
+
+&times;
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+<form id="curriculumForm">
+
+
+
+<div class="form-grid">
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Subject Code
+
+</label>
+
+
+<input
+type="text"
+id="subjectCode"
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Subject Name
+
+</label>
+
+
+<input
+type="text"
+id="subjectName"
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Department
+
+</label>
+
+
+<select id="subjectDepartment">
+
+
+<option value="">
+
+Select Department
+
+</option>
+
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>AIDS</option>
+
+<option>MECH</option>
+
+<option>CIVIL</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Semester
+
+</label>
+
+
+<select id="semester">
+
+
+<option>
+
+I
+
+</option>
+
+
+<option>
+
+II
+
+</option>
+
+
+<option>
+
+III
+
+</option>
+
+
+<option>
+
+IV
+
+</option>
+
+
+<option>
+
+V
+
+</option>
+
+
+<option>
+
+VI
+
+</option>
+
+
+<option>
+
+VII
+
+</option>
+
+
+<option>
+
+VIII
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Faculty Name
+
+</label>
+
+
+<input
+type="text"
+id="facultyName"
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Credits
+
+</label>
+
+
+<input
+type="number"
+id="credits"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Subject Type
+
+</label>
+
+
+<select id="subjectType">
+
+
+<option>
+
+Theory
+
+</option>
+
+
+<option>
+
+Lab
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Status
+
+</label>
+
+
+<select id="subjectStatus">
+
+
+<option value="Active">
+
+Active
+
+</option>
+
+
+<option value="Inactive">
+
+Inactive
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<div class="button-group">
+
+
+<button
+type="reset"
+class="resetBtn">
+
+Reset
+
+</button>
+
+
+
+
+
+<button
+type="submit"
+class="saveBtn">
+
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+
+Save Subject
+
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+</form>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<!-- ================= CURRICULUM TABLE ================= -->
+
+
+
+<section class="table-section">
+
+
+
+<div class="table-header">
+
+
+<h2>
+
+<i class="fa-solid fa-list"></i>
+
+
+Subject List
+
+</h2>
+
+
+
+
+<div class="table-actions">
+
+
+
+<select id="filterDepartment">
+
+
+<option value="">
+
+All Departments
+
+</option>
+
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>AIDS</option>
+
+
+</select>
+
+
+
+
+<button id="exportCurriculumBtn">
+
+
+<i class="fa-solid fa-download"></i>
+
+
+Export CSV
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="table-container">
+
+
+
+<table id="curriculumTable">
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+
+Code
+
+</th>
+
+
+<th>
+
+Subject Name
+
+</th>
+
+
+<th>
+
+Department
+
+</th>
+
+
+<th>
+
+Semester
+
+</th>
+
+
+<th>
+
+Faculty
+
+</th>
+
+
+<th>
+
+Credits
+
+</th>
+
+
+<th>
+
+Status
+
+</th>
+
+
+<th>
+
+Action
+
+</th>
+
 
 </tr>
 
-`;
 
-});
+</thead>
 
-}
 
-function deleteSubject(index){
 
-subjectList.splice(index,1);
 
-loadSubjects();
 
-}
+<tbody id="curriculumTableBody">
 
-function clearSubjects(){
 
-document.getElementById("subjectCode").value="";
+<tr>
 
-document.getElementById("subjectName").value="";
 
-document.getElementById("credits").value="";
+<td colspan="8" class="empty">
 
-document.getElementById("faculty").value="";
+No Subjects Added
 
-}
+</td>
 
-function searchSubject(){
 
-let input=document.getElementById("searchSubject").value.toLowerCase();
+</tr>
 
-let rows=document.querySelectorAll("#subjectTable tr");
 
-rows.forEach(row=>{
 
-row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
+</tbody>
 
-});
 
-}
 
-</script>
+</table>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="js/curriculum.js"></script>
+
+
+</body>
+
+</html>

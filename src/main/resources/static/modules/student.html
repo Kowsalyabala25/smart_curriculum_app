@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Students | Smart Curriculum Activity & Attendance App</title>
+
+<link rel="stylesheet" href="../css/students.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ==========================
+SIDEBAR
+========================== -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>Smart ERP</h2>
+
+</div>
+
+<ul>
+
+<li onclick="location.href='../dashboard.html'">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Dashboard</span>
+
+</li>
+
+<li class="active">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+<span>Students</span>
+
+</li>
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+<span>Faculty</span>
+
+</li>
+
+<li onclick="location.href='attendance.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<span>Attendance</span>
+
+</li>
+
+<li onclick="location.href='curriculum.html'">
+
+<i class="fa-solid fa-book-open"></i>
+
+<span>Curriculum</span>
+
+</li>
+
+<li onclick="location.href='activities.html'">
+
+<i class="fa-solid fa-trophy"></i>
+
+<span>Activities</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-chart-column"></i>
+
+<span>Reports</span>
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-gear"></i>
+
+<span>Settings</span>
+
+</li>
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ==========================
+MAIN
+========================== -->
+
+<div class="main">
+
+<header>
+
+<div class="left">
+
+<button id="menuBtn">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h1>Students Management</h1>
+
+</div>
+
+<div class="right">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="text"
+id="searchStudent"
+placeholder="Search Student...">
+
+</div>
+
+<button class="addBtn" id="openModal">
+
+<i class="fa-solid fa-user-plus"></i>
+
+Add Student
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ==========================
+SUMMARY CARDS
+========================== -->
+
+<section class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+<div>
+
+<h3 id="totalStudents">
+
+0
+
+</h3>
+
+<p>Total Students</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<div>
+
+<h3 id="activeStudents">
+
+0
+
+</h3>
+
+<p>Active Students</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-building"></i>
+
+<div>
+
+<h3 id="departmentCount">
+
+0
+
+</h3>
+
+<p>Departments</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<div>
+
+<h3 id="averageAttendance">
+
+0%
+
+</h3>
+
+<p>Average Attendance</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ======================================
+ADD STUDENT MODAL
+======================================= -->
+
+<div class="modal" id="studentModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>
+
+<i class="fa-solid fa-user-plus"></i>
+
+Add New Student
+
+</h2>
+
+<span class="close" id="closeModal">
+
+&times;
+
+</span>
+
+</div>
+
+<form id="studentForm">
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>Register Number</label>
+
+<input
+type="text"
+id="regNo"
+placeholder="922524104074"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Student Name</label>
+
+<input
+type="text"
+id="studentName"
+placeholder="Enter Student Name"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Department</label>
+
+<select id="department" required>
+
+<option value="">Select Department</option>
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>MECH</option>
+
+<option>CIVIL</option>
+
+<option>AIDS</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Year</label>
+
+<select id="year" required>
+
+<option value="">Select Year</option>
+
+<option>I</option>
+
+<option>II</option>
+
+<option>III</option>
+
+<option>IV</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Section</label>
+
+<select id="section">
+
+<option>A</option>
+
+<option>B</option>
+
+<option>C</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Gender</label>
+
+<select id="gender">
+
+<option>Male</option>
+
+<option>Female</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+placeholder="student@email.com">
+
+</div>
+
+<div class="input-group">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+id="phone"
+placeholder="9876543210">
+
+</div>
+
+<div class="input-group">
+
+<label>Date of Birth</label>
+
+<input
+type="date"
+id="dob">
+
+</div>
+
+<div class="input-group">
+
+<label>Blood Group</label>
+
+<select id="bloodGroup">
+
+<option>A+</option>
+
+<option>A-</option>
+
+<option>B+</option>
+
+<option>B-</option>
+
+<option>AB+</option>
+
+<option>AB-</option>
+
+<option>O+</option>
+
+<option>O-</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Parent Name</label>
+
+<input
+type="text"
+id="parentName"
+placeholder="Parent Name">
+
+</div>
+
+<div class="input-group">
+
+<label>Parent Phone</label>
+
+<input
+type="text"
+id="parentPhone"
+placeholder="9876543210">
+
+</div>
+
+<div class="input-group full-width">
+
+<label>Address</label>
+
+<textarea
+id="address"
+rows="3"
+placeholder="Enter Address"></textarea>
+
+</div>
+
+<div class="input-group">
+
+<label>Attendance (%)</label>
+
+<input
+type="number"
+id="attendance"
+value="100"
+min="0"
+max="100">
+
+</div>
+
+<div class="input-group">
+
+<label>Status</label>
+
+<select id="status">
+
+<option>Active</option>
+
+<option>Inactive</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="button-group">
+
+<button
+type="reset"
+class="resetBtn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+<button
+type="submit"
+class="saveBtn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Student
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+<!-- ======================================
+STUDENTS TABLE
+====================================== -->
+
+<section class="table-section">
+
+<div class="table-header">
+
+<h2>
+
+<i class="fa-solid fa-users"></i>
+
+Students List
+
+</h2>
+
+<div class="table-actions">
+
+<select id="filterDepartment">
+
+<option value="">All Departments</option>
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>MECH</option>
+
+<option>CIVIL</option>
+
+<option>AIDS</option>
+
+</select>
+
+<select id="filterYear">
+
+<option value="">All Years</option>
+
+<option>I</option>
+
+<option>II</option>
+
+<option>III</option>
+
+<option>IV</option>
+
+</select>
+
+<button id="exportBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Export
+
+</button>
+
+</div>
+
+</div>
+
+<div class="table-container">
+
+<table id="studentTable">
+
+<thead>
+
+<tr>
+
+<th>Reg No</th>
+
+<th>Name</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Section</th>
+
+<th>Phone</th>
+
+<th>Attendance</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentTableBody">
+
+<tr>
+
+<td colspan="9" class="empty">
+
+No Students Available
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ======================================
+PAGINATION
+====================================== -->
+
+<div class="pagination">
+
+<button>
+
+<i class="fa-solid fa-angle-left"></i>
+
+</button>
+
+<span>
+
+Page 1 of 1
+
+</span>
+
+<button>
+
+<i class="fa-solid fa-angle-right"></i>
+
+</button>
+
+</div>
+
+<!-- ======================================
+FOOTER
+====================================== -->
+
+<footer>
+
+<p>
+
+© 2026 Smart Curriculum Activity & Attendance App
+
+</p>
+
+</footer>
+
+</div>
+
+<!-- END MAIN -->
+
+</div>
+
+<script src="../js/students.js"></script>
+
+</body>
+
+</html>

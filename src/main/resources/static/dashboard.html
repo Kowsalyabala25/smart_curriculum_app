@@ -3,425 +3,429 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Smart Curriculum Activity and Attendance App</title>
+    <title>Smart Curriculum Activity & Attendance App</title>
 
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
 
 <body>
 
-<div class="app">
+<!-- ================= Sidebar ================= -->
 
-    <!-- Sidebar -->
+<div class="sidebar" id="sidebar">
 
-    <aside class="sidebar">
+    <div class="logo">
 
-        <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
 
-            <i class="fa-solid fa-graduation-cap"></i>
+        <div>
 
-            <h2>Smart Curriculum</h2>
+            <h2>Smart ERP</h2>
 
-            <span>Activity & Attendance</span>
+            <small>College Management</small>
 
         </div>
 
-        <ul class="menu">
+    </div>
 
-            <li class="active" onclick="loadPage('home')">
+    <ul>
 
-                <i class="fa-solid fa-house"></i>
+        <li class="active" onclick="location.href='dashboard.html'">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </li>
 
-                Dashboard
-
-            </li>
-
-            <li class="dropdown">
-
-                <div class="dropdown-title">
-
-                    <i class="fa-solid fa-user-graduate"></i>
-
-                    Students
-
-                    <i class="fa-solid fa-chevron-down arrow"></i>
-
-                </div>
-
-                <ul>
-
-                    <li onclick="loadPage('students')">
-
-                        Add Student
-
-                    </li>
-
-                    <li>
-
-                        Student List
-
-                    </li>
-
-                    <li>
-
-                        Search Student
-
-                    </li>
-
-                    <li>
-
-                        Student Profile
-
-                    </li>
-
-                </ul>
-
-            </li>
-
-            <li class="dropdown">
-
-                <div class="dropdown-title">
-
-                    <i class="fa-solid fa-calendar-check"></i>
-
-                    Attendance
-
-                    <i class="fa-solid fa-chevron-down arrow"></i>
-
-                </div>
-
-                <ul>
-
-                    <li onclick="loadPage('attendance')">
-
-                        Mark Attendance
-
-                    </li>
-
-                    <li>
-
-                        Daily Attendance
-
-                    </li>
-
-                    <li>
-
-                        Monthly Attendance
-
-                    </li>
-
-                    <li>
-
-                        Attendance Reports
-
-                    </li>
-
-                </ul>
-
-            </li>
-
-            <li class="dropdown">
-
-                <div class="dropdown-title">
-
-                    <i class="fa-solid fa-trophy"></i>
-
-                    Activities
-
-                    <i class="fa-solid fa-chevron-down arrow"></i>
-
-                </div>
-
-                <ul>
-
-                    <li onclick="loadPage('activities')">
-
-                        Sports
-
-                    </li>
-
-                    <li>
-
-                        NSS
-
-                    </li>
-
-                    <li>
-
-                        NCC
-
-                    </li>
-
-                    <li>
-
-                        Workshops
-
-                    </li>
-
-                    <li>
-
-                        Seminars
-
-                    </li>
-
-                    <li>
-
-                        Cultural Events
-
-                    </li>
-
-                </ul>
-
-            </li>
-
-            <li onclick="loadPage('faculty')">
-
-                <i class="fa-solid fa-chalkboard-user"></i>
-
-                Faculty
-
-            </li>
-
-            <li onclick="loadPage('curriculum')">
-
-                <i class="fa-solid fa-book"></i>
-
-                Curriculum
-
-            </li>
-
-            <li onclick="loadPage('results')">
-
-                <i class="fa-solid fa-square-poll-vertical"></i>
-
-                Results
-
-            </li>
-
-            <li onclick="loadPage('timetable')">
-
-                <i class="fa-solid fa-clock"></i>
-
-                Timetable
-
-            </li>
-
-            <li onclick="loadPage('notices')">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                Notice Board
-
-            </li>
-
-            <li onclick="loadPage('reports')">
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                Reports
-
-            </li>
-
-            <li onclick="loadPage('settings')">
-
-                <i class="fa-solid fa-gear"></i>
-
-                Settings
-
-            </li>
-
-        </ul>
-
-    </aside>
-
-    <!-- Main Content -->
-
-    <div class="main">
-
-        <!-- Top Navbar -->
-
-        <header class="topbar">
-
-            <div class="search-box">
-
-                <input type="text" placeholder="Search Students, Faculty, Subjects...">
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </div>
-
-            <div class="top-icons">
-
-                <i class="fa-regular fa-bell"></i>
-
-                <i class="fa-regular fa-envelope"></i>
-
-                <div class="profile">
-
-                    <img src="images/profile.png">
-
-                    <span>Administrator</span>
-
-                </div>
-
-            </div>
-
-        </header>
-
-        <!-- Dynamic Content -->
-
-        <main id="content">
-            <!-- Dashboard Home -->
-
-<section class="dashboard">
-
-    <h1>Dashboard</h1>
-
-    <p class="welcome">
-        Welcome to Smart Curriculum Activity and Attendance App
-    </p>
-
-    <!-- Statistics -->
-
-    <div class="cards">
-
-        <div class="card blue">
+        <li onclick="location.href='modules/students.html'">
             <i class="fa-solid fa-user-graduate"></i>
-            <h3>Total Students</h3>
-            <h2 id="studentCount">0</h2>
-        </div>
+            <span>Students</span>
+        </li>
 
-        <div class="card green">
+        <li onclick="location.href='modules/faculty.html'">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Faculty</span>
+        </li>
+
+        <li onclick="location.href='modules/attendance.html'">
             <i class="fa-solid fa-calendar-check"></i>
-            <h3>Present Today</h3>
-            <h2 id="presentCount">0</h2>
+            <span>Attendance</span>
+        </li>
+
+        <li onclick="location.href='modules/curriculum.html'">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Curriculum</span>
+        </li>
+
+        <li onclick="location.href='modules/activities.html'">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Activities</span>
+        </li>
+
+        <li onclick="location.href='modules/results.html'">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span>Results</span>
+        </li>
+
+        <li onclick="location.href='modules/reports.html'">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Reports</span>
+        </li>
+
+        <li onclick="location.href='modules/settings.html'">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </li>
+
+        <li onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= Main ================= -->
+
+<div class="main">
+
+<!-- ================= Navbar ================= -->
+
+<div class="navbar">
+
+    <div class="left">
+
+        <button id="menuBtn">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <h2>Dashboard</h2>
+
+    </div>
+
+    <div class="right">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input type="text" placeholder="Search students, faculty...">
+
         </div>
 
-        <div class="card red">
-            <i class="fa-solid fa-user-xmark"></i>
-            <h3>Absent Today</h3>
-            <h2 id="absentCount">0</h2>
-        </div>
+        <button class="notification-btn">
 
-        <div class="card orange">
-            <i class="fa-solid fa-chart-pie"></i>
-            <h3>Attendance</h3>
-            <h2 id="attendancePercent">0%</h2>
+            <i class="fa-solid fa-bell"></i>
+
+            <span>4</span>
+
+        </button>
+
+        <div class="profile">
+
+            <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff">
+
+            <div>
+
+                <h4>Administrator</h4>
+
+                <small>System Admin</small>
+
+            </div>
+
         </div>
 
     </div>
 
-    <!-- Quick Actions -->
+</div>
 
-    <div class="section">
+<!-- ================= Content ================= -->
 
-        <h2>Quick Actions</h2>
+<div class="content">
 
-        <div class="quick-actions">
+<!-- Welcome Banner -->
 
-            <button onclick="loadPage('students')">
-                <i class="fa-solid fa-user-plus"></i>
-                Add Student
-            </button>
+<div class="welcome-banner">
 
-            <button onclick="loadPage('attendance')">
-                <i class="fa-solid fa-calendar-check"></i>
-                Mark Attendance
-            </button>
+    <div>
 
-            <button onclick="loadPage('activities')">
-                <i class="fa-solid fa-trophy"></i>
-                Activities
-            </button>
+        <h1>👋 Welcome Back, Administrator</h1>
 
-            <button onclick="loadPage('results')">
-                <i class="fa-solid fa-square-poll-vertical"></i>
-                Results
-            </button>
+        <p>
+            Manage students, faculty, attendance, curriculum,
+            reports and campus activities from one dashboard.
+        </p>
 
+    </div>
+
+    <div class="banner-image">
+
+        <i class="fa-solid fa-school"></i>
+
+    </div>
+
+</div>
+<!-- ================= KPI CARDS ================= -->
+
+<div class="dashboard-cards">
+
+    <div class="card students-card">
+
+        <div class="card-info">
+            <h4>Total Students</h4>
+            <h1 id="studentCount">1250</h1>
+            <p><i class="fa-solid fa-arrow-trend-up"></i> +25 this month</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-user-graduate"></i>
         </div>
 
     </div>
 
-    <!-- Dashboard Grid -->
+    <div class="card faculty-card">
 
-    <div class="dashboard-grid">
-
-        <div class="panel">
-
-            <h2>Today's Notices</h2>
-
-            <ul>
-
-                <li>📢 Internal Exam starts next Monday.</li>
-
-                <li>📢 NSS Meeting at 2 PM.</li>
-
-                <li>📢 Placement Training Registration Open.</li>
-
-                <li>📢 Workshop on Artificial Intelligence.</li>
-
-            </ul>
-
+        <div class="card-info">
+            <h4>Faculty Members</h4>
+            <h1 id="facultyCount">98</h1>
+            <p><i class="fa-solid fa-user-check"></i> Active Staff</p>
         </div>
 
-        <div class="panel">
-
-            <h2>Upcoming Activities</h2>
-
-            <ul>
-
-                <li>🏆 Sports Meet</li>
-
-                <li>🎭 Cultural Fest</li>
-
-                <li>💻 Hackathon</li>
-
-                <li>🎤 Technical Symposium</li>
-
-            </ul>
-
+        <div class="card-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
         </div>
 
     </div>
 
-    <!-- Student Overview -->
+    <div class="card attendance-card">
 
-    <div class="table-section">
+        <div class="card-info">
+            <h4>Attendance</h4>
+            <h1 id="attendanceRate">96%</h1>
+            <p>Today's Average</p>
+        </div>
 
-        <h2>Student Overview</h2>
+        <div class="card-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+    </div>
+
+    <div class="card course-card">
+
+        <div class="card-info">
+            <h4>Departments</h4>
+            <h1>8</h1>
+            <p>Engineering Blocks</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+    </div>
+
+    <div class="card activity-card">
+
+        <div class="card-info">
+            <h4>Activities</h4>
+            <h1>42</h1>
+            <p>Completed Events</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+
+    </div>
+
+    <div class="card assignment-card">
+
+        <div class="card-info">
+            <h4>Assignments</h4>
+            <h1>73</h1>
+            <p>Pending Review</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+    </div>
+
+    <div class="card exam-card">
+
+        <div class="card-info">
+            <h4>Upcoming Exams</h4>
+            <h1>6</h1>
+            <p>Next Week</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-file-pen"></i>
+        </div>
+
+    </div>
+
+    <div class="card notice-card">
+
+        <div class="card-info">
+            <h4>Notifications</h4>
+            <h1>12</h1>
+            <p>Unread Notices</p>
+        </div>
+
+        <div class="card-icon">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <div class="quick-grid">
+
+        <button onclick="location.href='modules/students.html'">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Add Student</span>
+        </button>
+
+        <button onclick="location.href='modules/faculty.html'">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Add Faculty</span>
+        </button>
+
+        <button onclick="location.href='modules/attendance.html'">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Attendance</span>
+        </button>
+
+        <button onclick="location.href='modules/curriculum.html'">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Curriculum</span>
+        </button>
+
+        <button onclick="location.href='modules/results.html'">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span>Results</span>
+        </button>
+
+        <button onclick="location.href='modules/reports.html'">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Reports</span>
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= ANALYTICS ================= -->
+
+<div class="analytics-grid">
+
+    <div class="chart-box">
+
+        <h2>Attendance Analytics</h2>
+
+        <canvas id="attendanceChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>Department Performance</h2>
+
+        <canvas id="departmentChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>Monthly Activities</h2>
+
+        <canvas id="activityChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>Student Distribution</h2>
+
+        <canvas id="studentChart"></canvas>
+
+    </div>
+
+</div>
+<!-- ================= MAIN CONTENT GRID ================= -->
+
+<div class="main-grid">
+
+    <!-- Recent Students -->
+
+    <div class="table-card">
+
+        <div class="card-header">
+
+            <h2>Recent Students</h2>
+
+            <button onclick="location.href='modules/students.html'">
+                View All
+            </button>
+
+        </div>
 
         <table>
 
             <thead>
 
-            <tr>
+                <tr>
 
-<th>Roll No</th>
+                    <th>Roll No</th>
 
-<th>Name</th>
+                    <th>Name</th>
 
-<th>Department</th>
+                    <th>Department</th>
 
-<th>Year</th>
+                    <th>Year</th>
 
-<th>Status</th>
+                    <th>Status</th>
 
-<th>Edit</th>
-
-<th>Delete</th>
-
-</tr>
+                </tr>
 
             </thead>
 
-            <tbody id="studentTable">
+            <tbody id="recentStudents">
+
+                <tr>
+
+                    <td colspan="5" style="text-align:center">
+
+                        No Students Available
+
+                    </td>
+
+                </tr>
 
             </tbody>
 
@@ -429,19 +433,103 @@
 
     </div>
 
-</section>
+    <!-- Right Panel -->
 
-</main>
+    <div class="right-panel">
 
-<footer class="footer">
+        <!-- Timetable -->
 
-© 2026 Smart Curriculum Activity and Attendance App | College ERP System
+        <div class="small-card">
+
+            <h3>
+
+                <i class="fa-solid fa-clock"></i>
+
+                Today's Timetable
+
+            </h3>
+
+            <ul>
+
+                <li>09:00 - DBMS</li>
+
+                <li>10:00 - Java Programming</li>
+
+                <li>11:30 - Break</li>
+
+                <li>12:00 - Computer Networks</li>
+
+                <li>02:00 - Lab Session</li>
+
+            </ul>
+
+        </div>
+
+        <!-- Upcoming Events -->
+
+        <div class="small-card">
+
+            <h3>
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Upcoming Events
+
+            </h3>
+
+            <ul>
+
+                <li>Hackathon - 12 July</li>
+
+                <li>Project Review - 15 July</li>
+
+                <li>Sports Meet - 18 July</li>
+
+            </ul>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <div class="small-card">
+
+            <h3>
+
+                <i class="fa-solid fa-bell"></i>
+
+                Notifications
+
+            </h3>
+
+            <ul>
+
+                <li>2 Attendance Requests</li>
+
+                <li>5 New Student Registrations</li>
+
+                <li>Exam Schedule Uploaded</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Smart Curriculum Activity & Attendance App
 
 </footer>
 
 </div>
 
-<script src="js/app.js"></script>
+</div>
+
+<script src="js/dashboard.js"></script>
 
 </body>
 

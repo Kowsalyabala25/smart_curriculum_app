@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account | Smart Curriculum Activity & Attendance App</title>
+
+<link rel="stylesheet" href="../css/register.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background">
+
+<div class="blob blob1"></div>
+
+<div class="blob blob2"></div>
+
+<div class="blob blob3"></div>
+
+</div>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div class="left-panel">
+
+<div class="brand">
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+</div>
+
+<h1>
+
+Smart Curriculum
+
+<span>Activity & Attendance</span>
+
+App
+
+</h1>
+
+<p>
+
+Next Generation Smart College ERP
+
+for Students, Faculty,
+
+Parents and Administrators.
+
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="icon">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+</div>
+
+<div>
+
+<h3>Student Portal</h3>
+
+<p>Attendance • Notes • Results</p>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+</div>
+
+<div>
+
+<h3>Faculty Portal</h3>
+
+<p>Attendance • Marks • Assignments</p>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+</div>
+
+<div>
+
+<h3>Attendance</h3>
+
+<p>Daily • Monthly • Percentage</p>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">
+
+<i class="fa-solid fa-book-open"></i>
+
+</div>
+
+<div>
+
+<h3>Curriculum</h3>
+
+<p>Subjects • Notes • Materials</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+
+<h2>3500+</h2>
+
+<span>Students</span>
+
+</div>
+
+<div class="stat">
+
+<h2>180+</h2>
+
+<span>Faculty</span>
+
+</div>
+
+<div class="stat">
+
+<h2>98%</h2>
+
+<span>Attendance</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="right-panel">
+
+<div class="register-card">
+
+<h2>Create Account</h2>
+
+<p>
+
+Create your ERP account in less than a minute
+
+</p>
+
+<form id="registerForm">
+
+<div class="row">
+
+<div class="input-box">
+
+<i class="fa fa-user"></i>
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-envelope"></i>
+
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<i class="fa fa-phone"></i>
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number"
+required>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-user-tag"></i>
+
+<select id="role">
+
+<option value="">Select Role</option>
+
+<option value="student">Student</option>
+
+<option value="faculty">Faculty</option>
+
+<option value="parent">Parent</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-circle-user"></i>
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+required>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-lock"></i>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<i class="fa fa-eye eye"
+id="togglePassword"></i>
+
+</div>
+
+<div class="input-box">
+
+<i class="fa fa-lock"></i>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<i class="fa fa-eye eye"
+id="toggleConfirmPassword"></i>
+
+</div>
+                <div class="password-strength">
+
+                    <div class="strength-bar">
+
+                        <div id="strengthFill"></div>
+
+                    </div>
+
+                    <span id="strengthText">
+
+                        Password Strength
+
+                    </span>
+
+                </div>
+
+                <div class="options">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+                        I agree to the
+
+                        <a href="#">Terms & Conditions</a>
+
+                    </label>
+
+                </div>
+
+                <button
+                        type="submit"
+                        class="register-btn">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+            <button class="google-btn">
+
+                <i class="fa-brands fa-google"></i>
+
+                Continue with Google
+
+            </button>
+
+            <div id="message"></div>
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="../login.html">
+
+                    Login Here
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/register.js"></script>
+
+<script>
+
+const password=document.getElementById("password");
+const strengthFill=document.getElementById("strengthFill");
+const strengthText=document.getElementById("strengthText");
+
+password.addEventListener("keyup",function(){
+
+let value=password.value;
+
+let score=0;
+
+if(value.length>=8)score++;
+if(/[A-Z]/.test(value))score++;
+if(/[0-9]/.test(value))score++;
+if(/[!@#$%^&*]/.test(value))score++;
+
+const width=["0%","25%","50%","75%","100%"];
+const color=["#ddd","#ef4444","#f59e0b","#3b82f6","#22c55e"];
+const text=["","Weak","Fair","Good","Strong"];
+
+strengthFill.style.width=width[score];
+strengthFill.style.background=color[score];
+strengthText.innerHTML=text[score];
+
+});
+
+document.getElementById("togglePassword").onclick=function(){
+
+const p=document.getElementById("password");
+
+p.type=p.type==="password"?"text":"password";
+
+this.classList.toggle("fa-eye");
+this.classList.toggle("fa-eye-slash");
+
+};
+
+document.getElementById("toggleConfirmPassword").onclick=function(){
+
+const p=document.getElementById("confirmPassword");
+
+p.type=p.type==="password"?"text":"password";
+
+this.classList.toggle("fa-eye");
+this.classList.toggle("fa-eye-slash");
+
+};
+
+</script>
+
+</body>
+
+</html>

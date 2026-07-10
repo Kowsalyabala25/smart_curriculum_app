@@ -1,0 +1,1264 @@
+/* ======================================================
+   SMART CURRICULUM ACTIVITY & ATTENDANCE APP
+====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --secondary:#0f172a;
+    --background:#f4f7fc;
+    --white:#ffffff;
+    --text:#1e293b;
+    --light:#64748b;
+    --border:#e5e7eb;
+
+    --green:#10b981;
+    --orange:#f59e0b;
+    --red:#ef4444;
+    --purple:#8b5cf6;
+
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+    --radius:18px;
+
+}
+
+body{
+
+    background:var(--background);
+    color:var(--text);
+    overflow-x:hidden;
+
+}
+
+/* ===================================
+Sidebar
+=================================== */
+
+.sidebar{
+
+    position:fixed;
+    top:0;
+    left:-290px;
+
+    width:280px;
+    height:100vh;
+
+    background:linear-gradient(180deg,#0f172a,#1e293b);
+
+    color:white;
+
+    transition:.35s;
+
+    z-index:9999;
+
+    overflow-y:auto;
+
+}
+
+.sidebar.show{
+
+    left:0;
+
+}
+
+.sidebar .logo{
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar .logo i{
+
+    font-size:35px;
+    color:#60a5fa;
+
+}
+
+.sidebar .logo h2{
+
+    font-size:20px;
+    font-weight:600;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+    margin-top:20px;
+
+}
+
+.sidebar ul li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px 25px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.sidebar ul li:hover{
+
+    background:#2563eb;
+
+}
+
+.sidebar ul li.active{
+
+    background:#2563eb;
+
+}
+
+.sidebar ul li i{
+
+    width:25px;
+    text-align:center;
+
+}
+
+/* ===================================
+Overlay
+=================================== */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:none;
+
+    z-index:999;
+
+}
+
+.overlay.show{
+
+    display:block;
+
+}
+
+/* ===================================
+Main
+=================================== */
+
+.main{
+
+    width:100%;
+    min-height:100vh;
+
+}
+
+/* ===================================
+Navbar
+=================================== */
+
+.navbar{
+
+    height:75px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    box-shadow:var(--shadow);
+
+}
+
+.left{
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+}
+
+#menuBtn{
+
+    width:45px;
+    height:45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--primary);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+#menuBtn:hover{
+
+    background:var(--primary-dark);
+
+    transform:scale(1.08);
+
+}
+
+.left h2{
+
+    font-size:24px;
+
+}
+
+.left p{
+
+    color:var(--light);
+
+    font-size:13px;
+
+}
+
+/* ===================================
+Right Navbar
+=================================== */
+
+.right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.search-box{
+
+    position:relative;
+
+}
+
+.search-box i{
+
+    position:absolute;
+
+    left:16px;
+
+    top:15px;
+
+    color:#94a3b8;
+
+}
+
+.search-box input{
+
+    width:300px;
+
+    height:45px;
+
+    border:none;
+
+    outline:none;
+
+    background:#f8fafc;
+
+    border-radius:30px;
+
+    padding-left:45px;
+
+    transition:.3s;
+
+}
+
+.search-box input:focus{
+
+    background:white;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+.icon{
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+.icon:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+}
+
+.profile img{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:3px solid #2563eb;
+
+}
+
+.profile h4{
+
+    font-size:14px;
+
+}
+
+.profile small{
+
+    color:#64748b;
+
+}
+
+/* ===================================
+Content
+=================================== */
+
+.content{
+
+    padding:35px;
+
+}
+/* ===================================
+WELCOME BANNER
+=================================== */
+
+.welcome-banner{
+
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+
+    color:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+.welcome-banner h1{
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.welcome-banner p{
+
+    font-size:15px;
+
+    opacity:.95;
+
+    max-width:600px;
+
+    line-height:1.8;
+
+}
+
+.welcome-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.welcome-buttons button{
+
+    border:none;
+
+    background:white;
+
+    color:#2563eb;
+
+    padding:14px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.welcome-buttons button:hover{
+
+    transform:translateY(-4px);
+
+    background:#eff6ff;
+
+}
+
+.banner-image{
+
+    width:260px;
+
+    max-width:100%;
+
+}
+
+/* ===================================
+DASHBOARD CARDS
+=================================== */
+
+.dashboard-cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+
+}
+
+.card-left h4{
+
+    color:#64748b;
+
+    font-size:15px;
+
+}
+
+.card-left h2{
+
+    margin-top:10px;
+
+    font-size:36px;
+
+    color:#0f172a;
+
+}
+
+.card-left p{
+
+    margin-top:8px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+}
+
+.card-icon{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:32px;
+
+}
+
+/* Card Colors */
+
+.students{
+
+    background:#2563eb;
+
+}
+
+.faculty{
+
+    background:#10b981;
+
+}
+
+.attendance{
+
+    background:#ef4444;
+
+}
+
+.curriculum{
+
+    background:#8b5cf6;
+
+}
+
+/* Card Border */
+
+.students-card{
+
+    border-left:6px solid #2563eb;
+
+}
+
+.faculty-card{
+
+    border-left:6px solid #10b981;
+
+}
+
+.attendance-card{
+
+    border-left:6px solid #ef4444;
+
+}
+
+.curriculum-card{
+
+    border-left:6px solid #8b5cf6;
+
+}
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.quick-section{
+
+    margin-top:35px;
+    margin-bottom:35px;
+
+}
+
+.quick-section h2{
+
+    font-size:24px;
+    color:#0f172a;
+    margin-bottom:20px;
+
+}
+
+.quick-grid{
+
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:20px;
+
+}
+
+.quick-grid button{
+
+    background:white;
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.quick-grid button:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+    transform:translateY(-8px);
+
+}
+
+.quick-grid button i{
+
+    font-size:30px;
+
+}
+
+.quick-grid button span{
+
+    font-weight:600;
+
+}
+
+/* =====================================================
+   DASHBOARD ROW
+===================================================== */
+
+.dashboard-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:25px;
+
+    margin-top:30px;
+
+}
+
+/* =====================================================
+   PANELS
+===================================================== */
+
+.panel{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.panel:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.panel-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.panel-header h3{
+
+    color:#0f172a;
+
+    font-size:22px;
+
+}
+
+/* =====================================================
+   CHARTS
+===================================================== */
+
+.chart-panel{
+
+    min-height:400px;
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    height:300px !important;
+
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.dashboard-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.dashboard-table th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+.dashboard-table td{
+
+    padding:14px;
+
+    border-bottom:1px solid #e2e8f0;
+
+}
+
+.dashboard-table tr:hover{
+
+    background:#f8fafc;
+
+}
+
+/* =====================================================
+   NOTICE
+===================================================== */
+
+.notice{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:18px;
+
+    padding:15px;
+
+    background:#f8fafc;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.notice:hover{
+
+    background:#eff6ff;
+
+}
+
+.notice i{
+
+    font-size:24px;
+
+    color:#2563eb;
+
+    margin-top:5px;
+
+}
+
+.notice h4{
+
+    margin-bottom:6px;
+
+}
+
+.notice p{
+
+    color:#64748b;
+
+}
+
+/* =====================================================
+   ACTIVITY LIST
+===================================================== */
+
+.activity-list{
+
+    list-style:none;
+
+}
+
+.activity-list li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:15px 0;
+
+    border-bottom:1px solid #e5e7eb;
+
+    color:#334155;
+
+}
+
+.activity-list span{
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+}
+
+/* =====================================================
+   EVENT CARDS
+===================================================== */
+
+.event-card{
+
+    background:#f8fafc;
+
+    border-left:5px solid #2563eb;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+.event-card:hover{
+
+    transform:translateX(8px);
+
+    background:#eff6ff;
+
+}
+
+.event-card h4{
+
+    margin-bottom:8px;
+
+    color:#0f172a;
+
+}
+
+.event-card p{
+
+    color:#64748b;
+
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:20px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+}
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width:1400px){
+
+.dashboard-cards{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.quick-grid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+@media (max-width:992px){
+
+.dashboard-row{
+
+grid-template-columns:1fr;
+
+}
+
+.search-box input{
+
+width:180px;
+
+}
+
+.banner-image{
+
+display:none;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.navbar{
+
+padding:15px;
+
+}
+
+.left h2{
+
+font-size:20px;
+
+}
+
+.search-box{
+
+display:none;
+
+}
+
+.dashboard-cards{
+
+grid-template-columns:1fr;
+
+}
+
+.quick-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.welcome-banner{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:20px;
+
+}
+
+.content{
+
+padding:20px;
+
+}
+
+.profile div{
+
+display:none;
+
+}
+
+}
+
+@media (max-width:500px){
+
+.quick-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.panel{
+
+padding:18px;
+
+}
+
+.card{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:20px;
+
+}
+
+.card-icon{
+
+margin-top:15px;
+
+}
+
+.dashboard-table{
+
+font-size:13px;
+
+}
+
+.dashboard-table th,
+
+.dashboard-table td{
+
+padding:10px;
+
+}
+
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#edf2f7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#2563eb;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#1d4ed8;
+
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp{
+
+0%{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.card{
+
+animation:fadeUp .6s ease;
+
+}
+
+.panel{
+
+animation:fadeUp .7s ease;
+
+}
+
+.welcome-banner{
+
+animation:fadeUp .5s ease;
+
+}
+
+.quick-grid button{
+
+animation:fadeUp .8s ease;
+
+}
+
+/* =====================================================
+   TRANSITIONS
+===================================================== */
+
+button,
+
+.card,
+
+.panel,
+
+.notice,
+
+.event-card,
+
+.quick-grid button{
+
+transition:.3s ease;
+
+}
+
+/* =====================================================
+   TABLE HOVER
+===================================================== */
+
+.dashboard-table tr{
+
+transition:.3s;
+
+}
+
+.dashboard-table tr:hover{
+
+background:#f1f5ff;
+
+}
+
+/* =====================================================
+   ICON COLORS
+===================================================== */
+
+.fa-user-graduate{
+
+color:inherit;
+
+}
+
+.fa-chalkboard-user{
+
+color:inherit;
+
+}
+
+.fa-calendar-check{
+
+color:inherit;
+
+}
+
+.fa-book-open{
+
+color:inherit;
+
+}
+
+.fa-chart-column{
+
+color:inherit;
+
+}
+
+.fa-trophy{
+
+color:inherit;
+
+}

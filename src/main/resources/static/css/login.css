@@ -1,0 +1,403 @@
+/* =======================================
+   SMART ERP LOGIN
+======================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+
+    background:linear-gradient(135deg,#4F46E5,#7C3AED,#2563EB);
+
+    background-size:400% 400%;
+
+    animation:bgAnimation 12s ease infinite;
+
+}
+
+@keyframes bgAnimation{
+
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+
+}
+
+.container{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+}
+
+/* ======================
+LEFT PANEL
+====================== */
+
+.left-panel{
+
+    width:55%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    padding:60px;
+
+}
+
+.overlay{
+
+    max-width:550px;
+
+}
+
+.overlay h1{
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+    line-height:1.3;
+
+}
+
+.overlay p{
+
+    font-size:18px;
+
+    line-height:30px;
+
+    opacity:.95;
+
+    margin-bottom:35px;
+
+}
+
+.overlay ul{
+
+    list-style:none;
+
+}
+
+.overlay ul li{
+
+    margin:18px 0;
+
+    font-size:18px;
+
+}
+
+.overlay i{
+
+    color:#22c55e;
+
+    margin-right:12px;
+
+}
+
+/* ======================
+RIGHT PANEL
+====================== */
+
+.right-panel{
+
+    width:45%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+/* ======================
+LOGIN CARD
+====================== */
+
+.login-card{
+
+    width:430px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    padding:45px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.35);
+
+    border:1px solid rgba(255,255,255,.25);
+
+}
+
+.logo{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:white;
+
+    color:#4F46E5;
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+}
+
+.login-card h2{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:32px;
+
+}
+
+.login-card p{
+
+    text-align:center;
+
+    color:#f1f5f9;
+
+    margin:10px 0 30px;
+
+}
+
+/* ======================
+INPUT BOX
+====================== */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:22px;
+
+}
+
+.input-box input,
+.input-box select{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding-left:50px;
+
+    padding-right:50px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-box input:focus,
+.input-box select:focus{
+
+    transform:scale(1.02);
+
+    box-shadow:0 0 10px rgba(255,255,255,.4);
+
+}
+
+.input-box i:first-child{
+
+    position:absolute;
+
+    left:18px;
+    top:18px;
+
+    color:#555;
+
+}
+
+.eye{
+
+    position:absolute;
+
+    right:18px;
+    top:18px;
+
+    cursor:pointer;
+
+    color:#555;
+
+}
+
+/* ======================
+OPTIONS
+====================== */
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:25px;
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+.options a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+.options a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ======================
+BUTTON
+====================== */
+
+.login-btn{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563EB;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.login-btn:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-3px);
+
+}
+
+/* ======================
+REGISTER LINK
+====================== */
+
+.register-link{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+.register-link a{
+
+    color:#FACC15;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.register-link a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ======================
+MESSAGE
+====================== */
+
+#message{
+
+    text-align:center;
+
+    margin-top:18px;
+
+    font-weight:bold;
+
+    color:#FACC15;
+
+}
+
+/* ======================
+RESPONSIVE
+====================== */
+
+@media(max-width:1000px){
+
+.container{
+
+    flex-direction:column;
+
+}
+
+.left-panel{
+
+    display:none;
+
+}
+
+.right-panel{
+
+    width:100%;
+
+}
+
+.login-card{
+
+    width:90%;
+
+    max-width:430px;
+
+}
+
+}

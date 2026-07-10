@@ -1,130 +1,172 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Smart Curriculum Login</title>
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial,sans-serif;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body{
-            background:#0f172a;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            height:100vh;
-        }
+    <title>Smart Curriculum Activity & Attendance App</title>
 
-        .login-box{
-            background:#1e293b;
-            padding:40px;
-            border-radius:15px;
-            width:350px;
-            box-shadow:0 0 20px rgba(0,0,0,0.4);
-            text-align:center;
-        }
+    <link rel="stylesheet" href="css/login.css">
 
-        h2{
-            color:white;
-            margin-bottom:25px;
-        }
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-        input,select{
-            width:100%;
-            padding:12px;
-            margin-bottom:15px;
-            border:none;
-            border-radius:8px;
-            background:#334155;
-            color:white;
-        }
-
-        button{
-            width:100%;
-            padding:12px;
-            border:none;
-            border-radius:8px;
-            background:#2563eb;
-            color:white;
-            font-size:16px;
-            cursor:pointer;
-        }
-
-        button:hover{
-            background:#1d4ed8;
-        }
-
-        .logo{
-            font-size:50px;
-            margin-bottom:15px;
-        }
-    </style>
 </head>
+
 <body>
 
-<div class="login-box">
+<div class="container">
 
-    <div class="logo"></div>
+    <!-- Left Side -->
 
-    <h2>Smart Curriculum Login</h2>
+    <div class="left-panel">
 
-    <input id="username" placeholder="Username">
+        <div class="overlay">
 
-    <input id="password" type="password" placeholder="Password">
+            <h1>Smart Curriculum Activity & Attendance App</h1>
 
-    <select id="role">
-        <option value="admin">Admin</option>
-        <option value="student">Student</option>
-    </select>
+            <p>
 
-    <button onclick="login()">Login</button>
+                Welcome to the next generation College ERP System.
+
+                Manage Students, Faculty, Attendance, Curriculum,
+
+                Activities, Timetable and Reports from one place.
+
+            </p>
+
+            <ul>
+
+                <li><i class="fa-solid fa-circle-check"></i> Student Management</li>
+
+                <li><i class="fa-solid fa-circle-check"></i> Faculty Management</li>
+
+                <li><i class="fa-solid fa-circle-check"></i> Attendance Monitoring</li>
+
+                <li><i class="fa-solid fa-circle-check"></i> Curriculum Tracking</li>
+
+                <li><i class="fa-solid fa-circle-check"></i> Parent Portal</li>
+
+                <li><i class="fa-solid fa-circle-check"></i> Reports & Analytics</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right-panel">
+
+        <div class="login-card">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p>Please login to continue</p>
+
+            <form id="loginForm">
+
+                <div class="input-box">
+
+                    <i class="fa fa-user"></i>
+
+                    <input
+                            type="text"
+                            id="username"
+                            placeholder="Username"
+                            required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa fa-lock"></i>
+
+                    <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            required>
+
+                    <i class="fa fa-eye eye" id="togglePassword"></i>
+
+                </div>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user-tag"></i>
+
+                    <select id="role">
+
+                        <option value="">Select Role</option>
+
+                        <option value="admin">Administrator</option>
+
+                        <option value="student">Student</option>
+
+                        <option value="faculty">Faculty</option>
+
+                        <option value="parent">Parent</option>
+
+                    </select>
+
+                </div>
+
+                <div class="options">
+
+                    <label>
+
+                        <input type="checkbox" id="remember">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="#">Forgot Password?</a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+            <div class="register-link">
+
+                Don't have an account?
+
+                <a href="modules/register.html">
+
+                    Register Here
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
-<script>
-
-function login() {
-
-    let data = {
-        username: document.getElementById("username").value.trim(),
-        password: document.getElementById("password").value.trim(),
-        role: document.getElementById("role").value
-    };
-
-    fetch("http://localhost:8085/auth/login", {
-        method: "POST",
-        headers: {
-            "Content-Type":"application/json"
-        },
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(result => {
-
-        if(result.status === "success") {
-
-            localStorage.setItem("role", data.role);
-            localStorage.setItem("username", data.username);
-
-            if(data.role === "admin") {
-                window.location.href="/admin.html";
-            } else {
-                window.location.href="/student.html";
-            }
-
-        } else {
-            alert("Invalid Username or Password");
-        }
-
-    })
-    .catch(() => alert("Server Error"));
-}
-
-</script>
+<script src="js/login.js"></script>
 
 </body>
+
 </html>

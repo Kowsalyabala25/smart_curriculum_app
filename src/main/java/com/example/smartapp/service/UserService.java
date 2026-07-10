@@ -9,19 +9,66 @@ import java.util.List;
 @Service
 public class UserService {
 
-    private List<User> users = new ArrayList<>();
+    private final List<User> users = new ArrayList<>();
 
     public UserService() {
-        // default users (no database)
+
+        // Default Admin
         users.add(new User("admin", "admin123", "admin"));
+
+        // Default Student
         users.add(new User("student", "student123", "student"));
+
+        // Default Faculty
+        users.add(new User("faculty", "faculty123", "faculty"));
+
+        // Default Parent
+        users.add(new User("parent", "parent123", "parent"));
+
     }
 
-    public boolean validateUser(String username, String password, String role) {
-        return users.stream().anyMatch(u ->
-                u.getUsername().equals(username) &&
-                u.getPassword().equals(password) &&
-                u.getRole().equals(role)
-        );
+    // ==========================
+    // Register User
+    // ==========================
+
+    public boolean register(User user) {
+
+        for (User u : users) {
+
+            if (u.getUsername().equalsIgnoreCase(user.getUsername())) {
+
+                return false;
+
+            }
+
+        }
+
+        users.add(user);
+
+        return true;
+
     }
+
+    // ==========================
+    // Login User
+    // ==========================
+
+    public User login(String username, String password, String role) {
+
+        for (User user : users) {
+
+            if (user.getUsername().equals(username)
+                    && user.getPassword().equals(password)
+                    && user.getRole().equalsIgnoreCase(role)) {
+
+                return user;
+
+            }
+
+        }
+
+        return null;
+
+    }
+
 }

@@ -1,157 +1,799 @@
-<div class="module-container">
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Attendance Management</h2>
+<head>
 
-<div class="student-form">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<input id="attendanceRollNo" placeholder="Roll No">
+<title>
+Attendance Management | Smart Curriculum Activity & Attendance App
+</title>
 
-<select id="attendanceStatus">
 
-<option>Present</option>
+<link rel="stylesheet" href="../css/attendance.css">
 
-<option>Absent</option>
 
-<option>Leave</option>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<option>OD</option>
 
-</select>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<button onclick="markAttendance()">
 
-Mark Attendance
+</head>
 
-</button>
+
+<body>
+
+
+<div class="container">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>Smart ERP</h2>
 
 </div>
 
-<br>
+
+
+<ul>
+
+
+<li onclick="location.href='../dashboard.html'">
+
+<i class="fa-solid fa-gauge"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='students.html'">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Students
+
+</li>
+
+
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Faculty
+
+</li>
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</li>
+
+
+
+<li onclick="location.href='curriculum.html'">
+
+<i class="fa-solid fa-book-open"></i>
+
+Curriculum
+
+</li>
+
+
+
+<li onclick="location.href='activities.html'">
+
+<i class="fa-solid fa-trophy"></i>
+
+Activities
+
+</li>
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-column"></i>
+
+Reports
+
+</li>
+
+
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+<!-- ================= MAIN ================= -->
+
+
+<div class="main">
+
+
+
+<header>
+
+
+<div class="left">
+
+
+<button id="menuBtn">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+
+
+<h1>
+
+Attendance Management
+
+</h1>
+
+
+</div>
+
+
+
+
+<div class="right">
+
+
+<div class="search-box">
+
+
+<i class="fa fa-search"></i>
+
 
 <input
 type="text"
-id="attendanceSearch"
-placeholder="Search Student..."
-onkeyup="searchAttendance()">
+id="searchAttendance"
+placeholder="Search Student...">
 
-<br><br>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Roll No</th>
-
-<th>Name</th>
-
-<th>Department</th>
-
-<th>Year</th>
-
-<th>Status</th>
-
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody id="attendanceTable">
-
-</tbody>
-
-</table>
 
 </div>
 
-<script>
 
-loadAttendance();
 
-function loadAttendance(){
 
-fetch("/students")
+<button class="addBtn" id="openAttendanceModal">
 
-.then(res=>res.json())
 
-.then(data=>{
+<i class="fa-solid fa-plus"></i>
 
-let table=document.getElementById("attendanceTable");
 
-table.innerHTML="";
+Mark Attendance
 
-data.forEach(student=>{
-
-table.innerHTML+=`
-
-<tr>
-
-<td>${student.rollNo}</td>
-
-<td>${student.name}</td>
-
-<td>${student.department}</td>
-
-<td>${student.year}</td>
-
-<td>${student.status}</td>
-
-<td>
-
-<button onclick="fillAttendance('${student.rollNo}')">
-
-Update
 
 </button>
 
-</td>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+
+<section class="cards">
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="totalStudents">
+
+0
+
+</h3>
+
+
+<p>
+
+Total Students
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-users"></i>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="presentCount">
+
+0
+
+</h3>
+
+
+<p>
+
+Present Today
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-user-check"></i>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="absentCount">
+
+0
+
+</h3>
+
+
+<p>
+
+Absent Today
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-user-xmark"></i>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="attendancePercentage">
+
+0%
+
+</h3>
+
+
+<p>
+
+Attendance %
+
+</p>
+
+
+</div>
+
+
+<i class="fa-solid fa-chart-line"></i>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+<!-- ================= ATTENDANCE MODAL ================= -->
+
+
+<div class="modal" id="attendanceModal">
+
+
+
+<div class="modal-content">
+
+
+
+<div class="modal-header">
+
+
+<h2>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Mark Attendance
+
+</h2>
+
+
+
+<span class="close" id="closeAttendanceModal">
+
+&times;
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+<form id="attendanceForm">
+
+
+<div class="form-grid">
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Student Roll No
+
+</label>
+
+
+<input
+type="text"
+id="rollNo"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Student Name
+
+</label>
+
+
+<input
+type="text"
+id="studentName"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Department
+
+</label>
+
+
+<select id="studentDepartment">
+
+
+<option value="">
+
+Select Department
+
+</option>
+
+
+<option>
+
+CSE
+
+</option>
+
+
+<option>
+
+IT
+
+</option>
+
+
+<option>
+
+ECE
+
+</option>
+
+
+<option>
+
+EEE
+
+</option>
+
+
+<option>
+
+AIDS
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Date
+
+</label>
+
+
+<input
+type="date"
+id="attendanceDate"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Status
+
+</label>
+
+
+<select id="attendanceStatus">
+
+
+<option value="Present">
+
+Present
+
+</option>
+
+
+<option value="Absent">
+
+Absent
+
+</option>
+
+
+<option value="Leave">
+
+Leave
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<div class="button-group">
+
+
+<button
+type="reset"
+class="resetBtn">
+
+Reset
+
+</button>
+
+
+
+
+<button
+type="submit"
+class="saveBtn">
+
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+
+Save Attendance
+
+
+</button>
+
+
+
+</div>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- ================= TABLE ================= -->
+
+
+<section class="table-section">
+
+
+
+<div class="table-header">
+
+
+<h2>
+
+<i class="fa-solid fa-list-check"></i>
+
+
+Attendance List
+
+
+</h2>
+
+
+
+
+<div class="table-actions">
+
+
+<select id="filterStatus">
+
+
+<option value="">
+
+All Status
+
+</option>
+
+
+<option>
+
+Present
+
+</option>
+
+
+<option>
+
+Absent
+
+</option>
+
+
+<option>
+
+Leave
+
+</option>
+
+
+</select>
+
+
+
+
+<button id="exportAttendanceBtn">
+
+
+<i class="fa-solid fa-download"></i>
+
+
+Export CSV
+
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="table-container">
+
+
+
+<table id="attendanceTable">
+
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+Roll No
+</th>
+
+
+<th>
+Student Name
+</th>
+
+
+<th>
+Department
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Action
+</th>
+
 
 </tr>
 
-`;
 
-});
+</thead>
 
-});
 
-}
 
-function fillAttendance(rollNo){
 
-document.getElementById("attendanceRollNo").value=rollNo;
+<tbody id="attendanceTableBody">
 
-}
 
-function markAttendance(){
+<tr>
 
-let roll=document.getElementById("attendanceRollNo").value;
 
-let status=document.getElementById("attendanceStatus").value;
+<td colspan="6" class="empty">
 
-alert("Attendance marked for Roll No : "+roll+"\nStatus : "+status);
+No Attendance Added
 
-}
+</td>
 
-function searchAttendance(){
 
-let input=document.getElementById("attendanceSearch").value.toLowerCase();
+</tr>
 
-let rows=document.querySelectorAll("#attendanceTable tr");
 
-rows.forEach(row=>{
 
-row.style.display=
+</tbody>
 
-row.innerText.toLowerCase().includes(input)
 
-? ""
 
-: "none";
+</table>
 
-});
 
-}
 
-</script>
+</div>
+
+
+
+</section>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script src="/modules/js/attendance.js"></script>
+
+
+</body>
+
+</html>

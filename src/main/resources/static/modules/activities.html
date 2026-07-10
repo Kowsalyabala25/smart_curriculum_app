@@ -1,116 +1,966 @@
-<div class="module-container">
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Student Activities</h2>
+<head>
 
-<div class="cards">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Activities Management | Smart Curriculum Activity & Attendance App
+</title>
+
+
+<link rel="stylesheet" href="../css/activities.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>Smart ERP</h2>
+
+</div>
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='../dashboard.html'">
+
+<i class="fa-solid fa-gauge"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='students.html'">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Students
+
+</li>
+
+
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Faculty
+
+</li>
+
+
+
+<li onclick="location.href='attendance.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</li>
+
+
+
+<li onclick="location.href='curriculum.html'">
+
+<i class="fa-solid fa-book-open"></i>
+
+Curriculum
+
+</li>
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-trophy"></i>
+
+Activities
+
+</li>
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-column"></i>
+
+Reports
+
+</li>
+
+
+
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</li>
+
+
+</ul>
+
+
+</aside>
+
+
+
+
+
+
+
+<!-- ================= MAIN ================= -->
+
+
+<div class="main">
+
+
+
+<header>
+
+
+<div class="left">
+
+
+<button id="menuBtn">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+
+
+<h1>
+
+Activities Management
+
+</h1>
+
+
+</div>
+
+
+
+
+
+<div class="right">
+
+
+<div class="search-box">
+
+
+<i class="fa fa-search"></i>
+
+
+<input
+type="text"
+id="searchActivity"
+placeholder="Search Activity...">
+
+
+</div>
+
+
+
+
+
+<button class="addBtn" id="openActivityModal">
+
+
+<i class="fa-solid fa-plus"></i>
+
+
+Add Activity
+
+
+</button>
+
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+
+<section class="cards">
+
+
 
 <div class="card">
-<h3>🏆 Sports</h3>
-<p>Manage Sports Events</p>
-<button onclick="openActivity('Sports')">Open</button>
+
+
+<div>
+
+<h3 id="totalActivities">
+
+0
+
+</h3>
+
+
+<p>
+
+Total Activities
+
+</p>
+
+
 </div>
+
+
+<i class="fa-solid fa-list-check"></i>
+
+
+</div>
+
+
+
+
+
+
 
 <div class="card">
-<h3>🎭 Cultural</h3>
-<p>Manage Cultural Events</p>
-<button onclick="openActivity('Cultural')">Open</button>
+
+
+<div>
+
+<h3 id="completedActivities">
+
+0
+
+</h3>
+
+
+<p>
+
+Completed
+
+</p>
+
+
 </div>
+
+
+<i class="fa-solid fa-circle-check"></i>
+
+
+</div>
+
+
+
+
+
+
 
 <div class="card">
-<h3>💻 Hackathon</h3>
-<p>Manage Hackathons</p>
-<button onclick="openActivity('Hackathon')">Open</button>
+
+
+<div>
+
+<h3 id="pendingActivities">
+
+0
+
+</h3>
+
+
+<p>
+
+Pending
+
+</p>
+
+
 </div>
+
+
+<i class="fa-solid fa-clock"></i>
+
+
+</div>
+
+
+
+
+
+
 
 <div class="card">
-<h3>📚 Workshop</h3>
-<p>Manage Workshops</p>
-<button onclick="openActivity('Workshop')">Open</button>
+
+
+<div>
+
+<h3 id="participantCount">
+
+0
+
+</h3>
+
+
+<p>
+
+Participants
+
+</p>
+
+
 </div>
 
-<div class="card">
-<h3>🤝 NSS</h3>
-<p>Manage NSS Activities</p>
-<button onclick="openActivity('NSS')">Open</button>
-</div>
 
-<div class="card">
-<h3>🪖 NCC</h3>
-<p>Manage NCC Activities</p>
-<button onclick="openActivity('NCC')">Open</button>
-</div>
+<i class="fa-solid fa-users"></i>
+
 
 </div>
 
-<br>
 
-<h3>Upcoming Events</h3>
 
-<table>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ================= ADD ACTIVITY MODAL ================= -->
+
+
+<div class="modal" id="activityModal">
+
+
+
+<div class="modal-content">
+
+
+
+<div class="modal-header">
+
+
+<h2>
+
+<i class="fa-solid fa-trophy"></i>
+
+Add Activity
+
+</h2>
+
+
+
+<span class="close" id="closeActivityModal">
+
+&times;
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+<form id="activityForm">
+
+
+<div class="form-grid">
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Activity ID
+
+</label>
+
+
+<input
+type="text"
+id="activityId"
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Activity Name
+
+</label>
+
+
+<input
+type="text"
+id="activityName"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Activity Type
+
+</label>
+
+
+<select id="activityType">
+
+
+<option>
+
+Workshop
+
+</option>
+
+
+<option>
+
+Seminar
+
+</option>
+
+
+<option>
+
+Hackathon
+
+</option>
+
+
+<option>
+
+Competition
+
+</option>
+
+
+<option>
+
+Conference
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Department
+
+</label>
+
+
+<select id="activityDepartment">
+
+
+<option>
+
+CSE
+
+</option>
+
+
+<option>
+
+IT
+
+</option>
+
+
+<option>
+
+ECE
+
+</option>
+
+
+<option>
+
+EEE
+
+</option>
+
+
+<option>
+
+AIDS
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Date
+
+</label>
+
+
+<input
+type="date"
+id="activityDate"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Coordinator
+
+</label>
+
+
+<input
+type="text"
+id="coordinator"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Venue
+
+</label>
+
+
+<input
+type="text"
+id="venue"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Participants
+
+</label>
+
+
+<input
+type="number"
+id="participants"
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>
+
+Status
+
+</label>
+
+
+<select id="activityStatus">
+
+
+<option value="Completed">
+
+Completed
+
+</option>
+
+
+<option value="Pending">
+
+Pending
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<div class="button-group">
+
+
+<button
+type="reset"
+class="resetBtn">
+
+Reset
+
+</button>
+
+
+
+
+
+<button
+type="submit"
+class="saveBtn">
+
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+
+Save Activity
+
+
+</button>
+
+
+
+</div>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ================= ACTIVITY TABLE ================= -->
+
+
+<section class="table-section">
+
+
+
+<div class="table-header">
+
+
+<h2>
+
+<i class="fa-solid fa-trophy"></i>
+
+
+Activity List
+
+</h2>
+
+
+
+
+
+<div class="table-actions">
+
+
+<select id="filterActivityStatus">
+
+
+<option value="">
+
+All Status
+
+</option>
+
+
+<option>
+
+Completed
+
+</option>
+
+
+<option>
+
+Pending
+
+</option>
+
+
+</select>
+
+
+
+
+
+
+<button id="exportActivityBtn">
+
+
+<i class="fa-solid fa-download"></i>
+
+
+Export CSV
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="table-container">
+
+
+
+<table id="activityTable">
+
+
 
 <thead>
 
+
 <tr>
 
-<th>Activity</th>
-<th>Date</th>
-<th>Venue</th>
-<th>Coordinator</th>
+
+<th>
+ID
+</th>
+
+
+<th>
+Activity Name
+</th>
+
+
+<th>
+Type
+</th>
+
+
+<th>
+Department
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Coordinator
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Action
+</th>
+
 
 </tr>
+
 
 </thead>
 
-<tbody>
+
+
+
+
+<tbody id="activityTableBody">
+
 
 <tr>
 
-<td>Hackathon</td>
-<td>15 Aug 2026</td>
-<td>Computer Lab</td>
-<td>Mr. Kumar</td>
+
+<td colspan="8" class="empty">
+
+No Activities Added
+
+</td>
+
 
 </tr>
 
-<tr>
 
-<td>Sports Meet</td>
-<td>20 Aug 2026</td>
-<td>Ground</td>
-<td>Sports Department</td>
-
-</tr>
-
-<tr>
-
-<td>Cultural Fest</td>
-<td>05 Sep 2026</td>
-<td>Auditorium</td>
-<td>Student Council</td>
-
-</tr>
-
-<tr>
-
-<td>AI Workshop</td>
-<td>10 Sep 2026</td>
-<td>Seminar Hall</td>
-<td>CSE Department</td>
-
-</tr>
 
 </tbody>
 
+
+
 </table>
+
+
 
 </div>
 
-<script>
 
-function openActivity(activity){
 
-alert(activity+" Module Coming Soon");
+</section>
 
-}
 
-</script>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="js/activities.js"></script>
+
+
+</body>
+
+</html>
