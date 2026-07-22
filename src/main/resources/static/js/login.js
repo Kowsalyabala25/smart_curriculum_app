@@ -72,49 +72,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        let users = JSON.parse(localStorage.getItem("users")) || [];
+        // ==========================================
+        // DEFAULT LOGIN (NO DATABASE)
+        // ==========================================
 
-        let user = users.find(function (u) {
+        fetch("/auth/login", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        username: username,
+        password: password,
+        role: role
+    })
+})
+.then(response => response.json())
+.then(data => {
 
-            return (
-
-                u.username === username &&
-                u.password === password &&
-                u.role === role
-
-            );
-
-        });
-
-        if (!user) {
-
-            message.style.color = "#ff4d4d";
-            message.innerHTML = "Invalid Username, Password or Role";
-
-            return;
-
-        }
-
-        // Save Current User
-
-        localStorage.setItem("currentUser", JSON.stringify(user));
-
-        if (remember) {
-
-            localStorage.setItem("rememberUser", username);
-
-        } else {
-
-            localStorage.removeItem("rememberUser");
-
-        }
+    if (data.status === "success") {
 
         message.style.color = "#00ff99";
-        message.innerHTML = "Login Successful...";
+        message.innerHTML = "Login Successful";
 
-        setTimeout(function () {
+        setTimeout(() => {
 
-            switch (role) {
+            switch (data.role) {
 
                 case "admin":
                     window.location.href = "dashboard.html";
@@ -134,10 +117,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 default:
                     window.location.href = "dashboard.html";
-
             }
 
         }, 1000);
+
+    } else {
+
+        message.style.color = "#ff4d4d";
+        message.innerHTML = "Invalid Username or Password";
+
+    }
+
+})
+.catch(error => {
+
+    console.error(error);
+    message.style.color = "#ff4d4d";
+    message.innerHTML = "Server Error";
+
+});
 
     });
 

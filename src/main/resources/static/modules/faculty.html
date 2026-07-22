@@ -17,13 +17,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 </head>
 
+
 <body>
+
 
 <div class="container">
 
-<!-- ================= SIDEBAR ================= -->
 
-<aside class="sidebar" id="sidebar">
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
 
 <div class="logo">
 
@@ -33,81 +36,86 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 </div>
 
+
 <ul>
 
 <li onclick="location.href='../dashboard.html'">
 
 <i class="fa-solid fa-gauge"></i>
-
 Dashboard
 
 </li>
 
+
 <li onclick="location.href='students.html'">
 
 <i class="fa-solid fa-user-graduate"></i>
-
 Students
 
 </li>
 
+
 <li class="active">
 
 <i class="fa-solid fa-chalkboard-user"></i>
-
 Faculty
 
 </li>
 
+
 <li onclick="location.href='attendance.html'">
 
 <i class="fa-solid fa-calendar-check"></i>
-
 Attendance
 
 </li>
 
+
 <li onclick="location.href='curriculum.html'">
 
 <i class="fa-solid fa-book-open"></i>
-
 Curriculum
 
 </li>
 
+
 <li onclick="location.href='activities.html'">
 
 <i class="fa-solid fa-trophy"></i>
-
 Activities
 
 </li>
 
+
 <li onclick="location.href='reports.html'">
 
 <i class="fa-solid fa-chart-column"></i>
-
 Reports
 
 </li>
 
+
 <li onclick="location.href='../login.html'">
 
 <i class="fa-solid fa-right-from-bracket"></i>
-
 Logout
 
 </li>
 
+
 </ul>
+
 
 </aside>
 
-<!-- ================= MAIN ================= -->
+
+<!-- MAIN CONTENT -->
 
 <div class="main">
 
+
 <header>
+
 
 <div class="left">
 
@@ -117,26 +125,30 @@ Logout
 
 </button>
 
+
 <h1>
-
 Faculty Management
-
 </h1>
+
 
 </div>
 
+
 <div class="right">
+
 
 <div class="search-box">
 
 <i class="fa fa-search"></i>
 
-<input
+<input 
 type="text"
 id="searchFaculty"
 placeholder="Search Faculty...">
 
 </div>
+
+
 
 <button class="addBtn" id="openModal">
 
@@ -146,13 +158,15 @@ Add Faculty
 
 </button>
 
+
 </div>
 
-</header>
 
-<!-- ================= SUMMARY ================= -->
+</header>
+<!-- DASHBOARD SUMMARY CARDS -->
 
 <section class="cards">
+
 
 <div class="card">
 
@@ -168,6 +182,8 @@ Add Faculty
 
 </div>
 
+
+
 <div class="card">
 
 <div>
@@ -181,6 +197,8 @@ Add Faculty
 <i class="fa-solid fa-user-check"></i>
 
 </div>
+
+
 
 <div class="card">
 
@@ -196,6 +214,9 @@ Add Faculty
 
 </div>
 
+
+
+
 <div class="card">
 
 <div>
@@ -210,15 +231,24 @@ Add Faculty
 
 </div>
 
+
 </section>
 
-<!-- ================= ADD FACULTY MODAL ================= -->
+
+
+
+<!-- ADD FACULTY MODAL -->
+
 
 <div class="modal" id="facultyModal">
 
+
 <div class="modal-content">
 
+
+
 <div class="modal-header">
+
 
 <h2>
 
@@ -228,39 +258,55 @@ Add Faculty
 
 </h2>
 
+
+
 <span class="close" id="closeModal">
 
 &times;
 
 </span>
 
+
 </div>
+
+
+
 
 <form id="facultyForm">
 
+
+
 <div class="form-grid">
+
+
 
 <div class="input-group">
 
 <label>Faculty ID</label>
 
-<input
+<input 
 type="text"
 id="facultyId"
 required>
 
 </div>
 
+
+
+
 <div class="input-group">
 
 <label>Faculty Name</label>
 
-<input
+<input 
 type="text"
 id="facultyName"
 required>
 
 </div>
+
+
+
 
 <div class="input-group">
 
@@ -288,9 +334,14 @@ required>
 
 </div>
 
+
+
+
+
 <div class="input-group">
 
 <label>Designation</label>
+
 
 <select id="designation">
 
@@ -304,10 +355,17 @@ required>
 
 </select>
 
+
 </div>
+
+
+
+
+
 <div class="input-group">
 
 <label>Qualification</label>
+
 
 <input
 type="text"
@@ -315,11 +373,16 @@ id="qualification"
 placeholder="M.E / M.Tech / Ph.D"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Experience</label>
+
 
 <input
 type="number"
@@ -327,11 +390,16 @@ id="experience"
 placeholder="Years"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Email</label>
+
 
 <input
 type="email"
@@ -339,11 +407,16 @@ id="email"
 placeholder="faculty@college.edu"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Phone Number</label>
+
 
 <input
 type="text"
@@ -352,11 +425,16 @@ maxlength="10"
 placeholder="9876543210"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Subjects Handling</label>
+
 
 <input
 type="text"
@@ -364,11 +442,16 @@ id="subjects"
 placeholder="Java, DBMS, Python"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Classes Handling</label>
+
 
 <input
 type="text"
@@ -376,38 +459,66 @@ id="classes"
 placeholder="III CSE-A"
 required>
 
+
 </div>
+
+
+
 
 <div class="input-group">
 
 <label>Status</label>
 
+
 <select id="status">
 
-<option value="Active">Active</option>
 
-<option value="Inactive">Inactive</option>
+<option value="Active">
+Active
+</option>
+
+
+<option value="Inactive">
+Inactive
+</option>
+
 
 </select>
 
+
 </div>
+
+
+
+
 
 <div class="input-group full-width">
 
 <label>Address</label>
 
+
 <textarea
 id="address"
 rows="3"
-placeholder="Faculty Address"></textarea>
+placeholder="Faculty Address">
+
+</textarea>
+
 
 </div>
 
+
+
 </div>
+
+
+
+
 
 <div class="button-group">
 
-<button
+
+<button 
 type="reset"
 class="resetBtn">
 
@@ -415,29 +526,39 @@ Reset
 
 </button>
 
+
+
 <button
 type="submit"
 class="saveBtn">
+
 
 <i class="fa-solid fa-floppy-disk"></i>
 
 Save Faculty
 
+
 </button>
 
+
 </div>
+
+
 
 </form>
 
-</div>
 
 </div>
 
-<!-- ================= FACULTY TABLE ================= -->
+
+</div>
+<!-- FACULTY TABLE -->
 
 <section class="table-section">
 
+
 <div class="table-header">
+
 
 <h2>
 
@@ -447,11 +568,18 @@ Faculty List
 
 </h2>
 
+
+
 <div class="table-actions">
+
 
 <select id="filterDepartment">
 
-<option value="">All Departments</option>
+
+<option value="">
+All Departments
+</option>
+
 
 <option>CSE</option>
 
@@ -467,27 +595,43 @@ Faculty List
 
 <option>AIDS</option>
 
+
 </select>
 
+
+
 <button id="exportBtn">
+
 
 <i class="fa-solid fa-download"></i>
 
 Export CSV
 
+
 </button>
 
-</div>
+
 
 </div>
+
+
+</div>
+
+
+
+
 
 <div class="table-container">
 
+
 <table id="facultyTable">
+
 
 <thead>
 
+
 <tr>
+
 
 <th>ID</th>
 
@@ -505,13 +649,20 @@ Export CSV
 
 <th>Actions</th>
 
+
 </tr>
+
 
 </thead>
 
+
+
+
 <tbody id="facultyTableBody">
 
+
 <tr>
+
 
 <td colspan="8" class="empty">
 
@@ -519,239 +670,41 @@ No Faculty Added
 
 </td>
 
+
 </tr>
+
 
 </tbody>
 
-</table>
-
-</div>
-
-</section>
-<div class="input-group">
-
-<label>Qualification</label>
-
-<input
-type="text"
-id="qualification"
-placeholder="M.E / M.Tech / Ph.D"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Experience</label>
-
-<input
-type="number"
-id="experience"
-placeholder="Years"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Email</label>
-
-<input
-type="email"
-id="email"
-placeholder="faculty@college.edu"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Phone Number</label>
-
-<input
-type="text"
-id="phone"
-maxlength="10"
-placeholder="9876543210"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Subjects Handling</label>
-
-<input
-type="text"
-id="subjects"
-placeholder="Java, DBMS, Python"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Classes Handling</label>
-
-<input
-type="text"
-id="classes"
-placeholder="III CSE-A"
-required>
-
-</div>
-
-<div class="input-group">
-
-<label>Status</label>
-
-<select id="status">
-
-<option value="Active">Active</option>
-
-<option value="Inactive">Inactive</option>
-
-</select>
-
-</div>
-
-<div class="input-group full-width">
-
-<label>Address</label>
-
-<textarea
-id="address"
-rows="3"
-placeholder="Faculty Address"></textarea>
-
-</div>
-
-</div>
-
-<div class="button-group">
-
-<button
-type="reset"
-class="resetBtn">
-
-Reset
-
-</button>
-
-<button
-type="submit"
-class="saveBtn">
-
-<i class="fa-solid fa-floppy-disk"></i>
-
-Save Faculty
-
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-<!-- ================= FACULTY TABLE ================= -->
-
-<section class="table-section">
-
-<div class="table-header">
-
-<h2>
-
-<i class="fa-solid fa-users"></i>
-
-Faculty List
-
-</h2>
-
-<div class="table-actions">
-
-<select id="filterDepartment">
-
-<option value="">All Departments</option>
-
-<option>CSE</option>
-
-<option>IT</option>
-
-<option>ECE</option>
-
-<option>EEE</option>
-
-<option>MECH</option>
-
-<option>CIVIL</option>
-
-<option>AIDS</option>
-
-</select>
-
-<button id="exportBtn">
-
-<i class="fa-solid fa-download"></i>
-
-Export CSV
-
-</button>
-
-</div>
-
-</div>
-
-<div class="table-container">
-
-<table id="facultyTable">
-
-<thead>
-
-<tr>
-
-<th>ID</th>
-
-<th>Name</th>
-
-<th>Department</th>
-
-<th>Designation</th>
-
-<th>Subjects</th>
-
-<th>Phone</th>
-
-<th>Status</th>
-
-<th>Actions</th>
-
-</tr>
-
-</thead>
-
-<tbody id="facultyTableBody">
-
-<tr>
-
-<td colspan="8" class="empty">
-
-No Faculty Added
-
-</td>
-
-</tr>
-
-</tbody>
 
 </table>
 
+
 </div>
 
+
+
 </section>
-<script src="js/faculty.js"></script>
+
+
+
+</div>
+
+<!-- END MAIN -->
+
+
+</div>
+
+<!-- END CONTAINER -->
+
+
+
+<!-- IMPORTANT SCRIPT PATH -->
+
+<script src="../js/faculty.js"></script>
+
+
 
 </body>
+
 </html>

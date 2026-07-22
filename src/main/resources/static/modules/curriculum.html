@@ -6,9 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
-Curriculum Management | Smart Curriculum Activity & Attendance App
-</title>
+<title>Curriculum Management | Smart ERP</title>
 
 
 <link rel="stylesheet" href="../css/curriculum.css">
@@ -20,6 +18,7 @@ Curriculum Management | Smart Curriculum Activity & Attendance App
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+
 </head>
 
 
@@ -30,7 +29,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
 
-<!-- ================= SIDEBAR ================= -->
+<!-- SIDEBAR -->
 
 
 <aside class="sidebar">
@@ -43,7 +42,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <h2>Smart ERP</h2>
 
 </div>
-
 
 
 
@@ -80,6 +78,7 @@ Faculty
 
 
 
+
 <li onclick="location.href='attendance.html'">
 
 <i class="fa-solid fa-calendar-check"></i>
@@ -98,7 +97,6 @@ Attendance
 Curriculum
 
 </li>
-
 
 
 
@@ -133,7 +131,6 @@ Logout
 </li>
 
 
-
 </ul>
 
 
@@ -143,25 +140,17 @@ Logout
 
 
 
-<!-- ================= MAIN ================= -->
+<!-- MAIN -->
 
 
 <div class="main">
 
 
-
 <header>
 
 
+
 <div class="left">
-
-
-<button id="menuBtn">
-
-<i class="fa-solid fa-bars"></i>
-
-</button>
-
 
 
 <h1>
@@ -176,77 +165,38 @@ Curriculum Management
 
 
 
-
 <div class="right">
 
 
-
-<div class="search-box">
-
-
-<i class="fa fa-search"></i>
-
-
-<input
-type="text"
-id="searchSubject"
-placeholder="Search Subject...">
-
-
-</div>
-
-
-
-
-
-<button class="addBtn" id="openCurriculumModal">
+<button class="addBtn" id="openModal">
 
 
 <i class="fa-solid fa-plus"></i>
 
 
-Add Subject
+Add Curriculum
 
 
 </button>
 
 
-
 </div>
 
 
+
 </header>
-
-
-
-
-
-
-<!-- ================= SUMMARY CARDS ================= -->
-
+<!-- CURRICULUM SUMMARY CARDS -->
 
 <section class="cards">
 
 
-
 <div class="card">
-
 
 <div>
 
-<h3 id="totalSubjects">
+<h3 id="totalSubjects">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Total Subjects
-
-</p>
-
+<p>Total Subjects</p>
 
 </div>
 
@@ -260,89 +210,13 @@ Total Subjects
 
 
 
-
 <div class="card">
-
 
 <div>
 
-<h3 id="activeSubjects">
+<h3 id="totalCredits">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Active Subjects
-
-</p>
-
-
-</div>
-
-
-<i class="fa-solid fa-book-open-reader"></i>
-
-
-</div>
-
-
-
-
-
-
-<div class="card">
-
-
-<div>
-
-<h3 id="departmentCount">
-
-0
-
-</h3>
-
-
-<p>
-
-Departments
-
-</p>
-
-
-</div>
-
-
-<i class="fa-solid fa-building"></i>
-
-
-</div>
-
-
-
-
-
-
-<div class="card">
-
-
-<div>
-
-<h3 id="creditCount">
-
-0
-
-</h3>
-
-
-<p>
-
-Total Credits
-
-</p>
-
+<p>Total Credits</p>
 
 </div>
 
@@ -355,6 +229,45 @@ Total Credits
 
 
 
+
+<div class="card">
+
+<div>
+
+<h3 id="totalFacultyAssigned">0</h3>
+
+<p>Faculty Assigned</p>
+
+</div>
+
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<div>
+
+<h3 id="totalDepartments">0</h3>
+
+<p>Departments</p>
+
+</div>
+
+
+<i class="fa-solid fa-building"></i>
+
+
+</div>
+
+
+
 </section>
 
 
@@ -363,7 +276,7 @@ Total Credits
 
 
 
-<!-- ================= ADD CURRICULUM MODAL ================= -->
+<!-- ADD CURRICULUM MODAL -->
 
 
 <div class="modal" id="curriculumModal">
@@ -379,16 +292,15 @@ Total Credits
 
 <h2>
 
-<i class="fa-solid fa-book-medical"></i>
+<i class="fa-solid fa-book-open"></i>
 
-Add Subject
+Add Curriculum
 
 </h2>
 
 
 
-
-<span class="close" id="closeCurriculumModal">
+<span class="close" id="closeModal">
 
 &times;
 
@@ -397,7 +309,6 @@ Add Subject
 
 
 </div>
-
 
 
 
@@ -417,16 +328,13 @@ Add Subject
 <div class="input-group">
 
 
-<label>
-
-Subject Code
-
-</label>
+<label>Subject Code</label>
 
 
-<input
+<input 
 type="text"
 id="subjectCode"
+placeholder="CS301"
 required>
 
 
@@ -436,20 +344,16 @@ required>
 
 
 
-
 <div class="input-group">
 
 
-<label>
-
-Subject Name
-
-</label>
+<label>Subject Name</label>
 
 
 <input
 type="text"
 id="subjectName"
+placeholder="Java Programming"
 required>
 
 
@@ -459,18 +363,13 @@ required>
 
 
 
-
 <div class="input-group">
 
 
-<label>
-
-Department
-
-</label>
+<label>Department</label>
 
 
-<select id="subjectDepartment">
+<select id="department">
 
 
 <option value="">
@@ -488,11 +387,11 @@ Select Department
 
 <option>EEE</option>
 
-<option>AIDS</option>
-
 <option>MECH</option>
 
 <option>CIVIL</option>
+
+<option>AIDS</option>
 
 
 </select>
@@ -509,70 +408,27 @@ Select Department
 <div class="input-group">
 
 
-<label>
-
-Semester
-
-</label>
+<label>Semester</label>
 
 
 <select id="semester">
 
 
-<option>
+<option>Semester 1</option>
 
-I
+<option>Semester 2</option>
 
-</option>
+<option>Semester 3</option>
 
+<option>Semester 4</option>
 
-<option>
+<option>Semester 5</option>
 
-II
+<option>Semester 6</option>
 
-</option>
+<option>Semester 7</option>
 
-
-<option>
-
-III
-
-</option>
-
-
-<option>
-
-IV
-
-</option>
-
-
-<option>
-
-V
-
-</option>
-
-
-<option>
-
-VI
-
-</option>
-
-
-<option>
-
-VII
-
-</option>
-
-
-<option>
-
-VIII
-
-</option>
+<option>Semester 8</option>
 
 
 </select>
@@ -586,19 +442,17 @@ VIII
 
 
 
+
 <div class="input-group">
 
 
-<label>
-
-Faculty Name
-
-</label>
+<label>Faculty Name</label>
 
 
 <input
 type="text"
 id="facultyName"
+placeholder="Faculty Name"
 required>
 
 
@@ -609,19 +463,18 @@ required>
 
 
 
+
+
 <div class="input-group">
 
 
-<label>
-
-Credits
-
-</label>
+<label>Credits</label>
 
 
 <input
 type="number"
 id="credits"
+placeholder="4"
 required>
 
 
@@ -633,31 +486,44 @@ required>
 
 
 
+
 <div class="input-group">
 
 
-<label>
-
-Subject Type
-
-</label>
+<label>Total Hours</label>
 
 
-<select id="subjectType">
+<input
+type="number"
+id="hours"
+placeholder="45"
+required>
 
 
-<option>
-
-Theory
-
-</option>
+</div>
 
 
-<option>
 
-Lab
 
-</option>
+
+
+
+
+<div class="input-group">
+
+
+<label>Course Type</label>
+
+
+
+<select id="courseType">
+
+
+<option>Theory</option>
+
+<option>Practical</option>
+
+<option>Project</option>
 
 
 </select>
@@ -671,34 +537,22 @@ Lab
 
 
 
-<div class="input-group">
+<div class="input-group full-width">
 
 
-<label>
-
-Status
-
-</label>
+<label>Syllabus Description</label>
 
 
-<select id="subjectStatus">
 
+<textarea
 
-<option value="Active">
+id="description"
 
-Active
+rows="4"
 
-</option>
+placeholder="Enter syllabus details">
 
-
-<option value="Inactive">
-
-Inactive
-
-</option>
-
-
-</select>
+</textarea>
 
 
 </div>
@@ -708,6 +562,7 @@ Inactive
 
 
 </div>
+
 
 
 
@@ -716,11 +571,13 @@ Inactive
 <div class="button-group">
 
 
-<button
+<button 
 type="reset"
 class="resetBtn">
 
+
 Reset
+
 
 </button>
 
@@ -736,16 +593,14 @@ class="saveBtn">
 <i class="fa-solid fa-floppy-disk"></i>
 
 
-Save Subject
+Save Curriculum
 
 
 </button>
 
 
 
-
 </div>
-
 
 
 
@@ -757,16 +612,8 @@ Save Subject
 </div>
 
 
-
 </div>
-
-
-
-
-
-
-<!-- ================= CURRICULUM TABLE ================= -->
-
+<!-- CURRICULUM TABLE -->
 
 
 <section class="table-section">
@@ -776,14 +623,18 @@ Save Subject
 <div class="table-header">
 
 
+
 <h2>
 
-<i class="fa-solid fa-list"></i>
+
+<i class="fa-solid fa-book-open"></i>
 
 
-Subject List
+Curriculum List
+
 
 </h2>
+
 
 
 
@@ -810,6 +661,10 @@ All Departments
 
 <option>EEE</option>
 
+<option>MECH</option>
+
+<option>CIVIL</option>
+
 <option>AIDS</option>
 
 
@@ -817,24 +672,21 @@ All Departments
 
 
 
+<input
 
-<button id="exportCurriculumBtn">
+type="text"
 
+id="searchSubject"
 
-<i class="fa-solid fa-download"></i>
-
-
-Export CSV
-
-
-</button>
-
+placeholder="Search Subject...">
 
 
 </div>
 
 
+
 </div>
+
 
 
 
@@ -848,66 +700,39 @@ Export CSV
 <table id="curriculumTable">
 
 
+
 <thead>
 
 
 <tr>
 
 
-<th>
-
-Code
-
-</th>
+<th>Code</th>
 
 
-<th>
-
-Subject Name
-
-</th>
+<th>Subject Name</th>
 
 
-<th>
-
-Department
-
-</th>
+<th>Department</th>
 
 
-<th>
-
-Semester
-
-</th>
+<th>Semester</th>
 
 
-<th>
-
-Faculty
-
-</th>
+<th>Faculty</th>
 
 
-<th>
-
-Credits
-
-</th>
+<th>Credits</th>
 
 
-<th>
-
-Status
-
-</th>
+<th>Hours</th>
 
 
-<th>
+<th>Type</th>
 
-Action
 
-</th>
+<th>Actions</th>
+
 
 
 </tr>
@@ -919,15 +744,19 @@ Action
 
 
 
+
 <tbody id="curriculumTableBody">
+
 
 
 <tr>
 
 
-<td colspan="8" class="empty">
+<td colspan="9" class="empty">
 
-No Subjects Added
+
+No Curriculum Added
+
 
 </td>
 
@@ -940,6 +769,7 @@ No Subjects Added
 
 
 
+
 </table>
 
 
@@ -948,11 +778,15 @@ No Subjects Added
 
 
 
+
 </section>
 
 
 
 
+
+
+
 </div>
 
 
@@ -962,9 +796,14 @@ No Subjects Added
 
 
 
-<script src="js/curriculum.js"></script>
+<!-- JAVASCRIPT -->
+
+
+<script src="../js/curriculum.js"></script>
+
 
 
 </body>
+
 
 </html>

@@ -1,8 +1,3 @@
-// =============================================
-// SMART CURRICULUM ERP
-// REGISTER PAGE
-// =============================================
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("registerForm");
@@ -12,134 +7,100 @@ document.addEventListener("DOMContentLoaded", function () {
 
         e.preventDefault();
 
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const role = document.getElementById("role").value;
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-        const terms = document.getElementById("terms").checked;
-
-        message.innerHTML = "";
-        message.style.color = "red";
-
-        // ===========================
-        // Validation
-        // ===========================
-
-        if(name===""){
-
-            message.innerHTML="Enter Full Name";
-            return;
-
-        }
-
-        if(email===""){
-
-            message.innerHTML="Enter Email";
-            return;
-
-        }
-
-        if(phone===""){
-
-            message.innerHTML="Enter Phone Number";
-            return;
-
-        }
-
-        if(role===""){
-
-            message.innerHTML="Select Role";
-            return;
-
-        }
-
-        if(username===""){
-
-            message.innerHTML="Enter Username";
-            return;
-
-        }
-
-        if(password.length<6){
-
-            message.innerHTML="Password must contain at least 6 characters";
-            return;
-
-        }
-
-        if(password!==confirmPassword){
-
-            message.innerHTML="Passwords do not match";
-            return;
-
-        }
-
-        if(!terms){
-
-            message.innerHTML="Accept Terms & Conditions";
-            return;
-
-        }
-
-        // ===========================
-        // Local Storage
-        // ===========================
-
-        let users = JSON.parse(localStorage.getItem("users")) || [];
-
-        let exists = users.find(u=>u.username===username);
-
-        if(exists){
-
-            message.innerHTML="Username already exists";
-            return;
-
-        }
-
-        const user={
-
-            name:name,
-            email:email,
-            phone:phone,
-            role:role,
-            username:username,
-            password:password
-
+        const user = {
+            name: document.getElementById("name").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            role: document.getElementById("role").value,
+            username: document.getElementById("username").value.trim(),
+            password: document.getElementById("password").value
         };
 
-        users.push(user);
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
 
-        localStorage.setItem("users",JSON.stringify(users));
-                message.style.color = "#22c55e";
-        message.innerHTML = "Registration Successful...";
+        if (user.name === "") {
+            message.innerHTML = "Enter Full Name";
+            return;
+        }
 
-        form.reset();
+        if (user.email === "") {
+            message.innerHTML = "Enter Email";
+            return;
+        }
 
-        setTimeout(function () {
+        if (user.phone === "") {
+            message.innerHTML = "Enter Phone Number";
+            return;
+        }
 
-            window.location.href = "../login.html";
+        if (user.role === "") {
+            message.innerHTML = "Select Role";
+            return;
+        }
 
-        }, 1200);
+        if (user.username === "") {
+            message.innerHTML = "Enter Username";
+            return;
+        }
 
-    });
+        if (user.password.length < 6) {
+            message.innerHTML = "Password must contain at least 6 characters";
+            return;
+        }
 
-    // ===========================
-    // Google Button (Optional)
-    // ===========================
+        if (user.password !== confirmPassword) {
+            message.innerHTML = "Passwords do not match";
+            return;
+        }
 
-    const googleBtn = document.querySelector(".google-btn");
+        fetch("/auth/register", {
 
-    if (googleBtn) {
+            method: "POST",
 
-        googleBtn.addEventListener("click", function () {
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-            alert("Google Sign-In Coming Soon");
+            body: JSON.stringify(user)
+
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.status === "success") {
+
+                message.style.color = "green";
+                message.innerHTML = data.message;
+
+                form.reset();
+
+                setTimeout(() => {
+
+                    window.location.href = "../login.html";
+
+                }, 1000);
+
+            } else {
+
+                message.style.color = "red";
+                message.innerHTML = data.message;
+
+            }
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+            message.style.color = "red";
+            message.innerHTML = "Server Error";
 
         });
 
-    }
+    });
 
 });

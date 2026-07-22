@@ -23,7 +23,7 @@ body{
 
 
 
-/* ================= SIDEBAR ================= */
+/* SIDEBAR */
 
 
 .sidebar{
@@ -31,11 +31,10 @@ body{
     width:260px;
     background:#111827;
     color:white;
-    padding:20px;
-    position:fixed;
-    height:100vh;
+    padding:25px;
 
 }
+
 
 
 .logo{
@@ -48,16 +47,19 @@ body{
 }
 
 
+
 .logo i{
 
-    font-size:32px;
+    font-size:30px;
+    color:#38bdf8;
 
 }
 
 
+
 .logo h2{
 
-    font-size:24px;
+    font-size:22px;
 
 }
 
@@ -71,7 +73,7 @@ body{
 
 
 
-.sidebar ul li{
+.sidebar li{
 
     padding:15px;
     margin:8px 0;
@@ -80,14 +82,13 @@ body{
     display:flex;
     align-items:center;
     gap:15px;
-    transition:0.3s;
 
 }
 
 
 
-.sidebar ul li:hover,
-.sidebar ul .active{
+.sidebar li:hover,
+.sidebar .active{
 
     background:#2563eb;
 
@@ -95,32 +96,18 @@ body{
 
 
 
-.sidebar ul li i{
-
-    width:20px;
-
-}
 
 
-
-
-
-/* ================= MAIN ================= */
+/* MAIN */
 
 
 .main{
 
-    margin-left:260px;
-    width:calc(100% - 260px);
+    flex:1;
     padding:25px;
 
 }
 
-
-
-
-
-/* ================= HEADER ================= */
 
 
 header{
@@ -129,28 +116,6 @@ header{
     justify-content:space-between;
     align-items:center;
     margin-bottom:25px;
-
-}
-
-
-.left{
-
-    display:flex;
-    align-items:center;
-    gap:20px;
-
-}
-
-
-
-.left button{
-
-    background:#2563eb;
-    color:white;
-    border:none;
-    padding:10px 14px;
-    border-radius:8px;
-    cursor:pointer;
 
 }
 
@@ -164,46 +129,25 @@ header h1{
 
 
 
-.right{
 
-    display:flex;
-    align-items:center;
-    gap:20px;
-
-}
+/* BUTTON */
 
 
-
-.search-box{
-
-    background:white;
-    padding:10px 15px;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-
-}
-
-
-
-.search-box input{
-
-    border:none;
-    outline:none;
-
-}
-
-
-
-.addBtn{
+button{
 
     background:#2563eb;
     color:white;
     border:none;
     padding:12px 20px;
-    border-radius:10px;
+    border-radius:8px;
     cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#1d4ed8;
 
 }
 
@@ -211,7 +155,7 @@ header h1{
 
 
 
-/* ================= CARDS ================= */
+/* CARDS */
 
 
 .cards{
@@ -248,14 +192,6 @@ header h1{
 
 
 
-.card p{
-
-    color:#6b7280;
-
-}
-
-
-
 .card i{
 
     font-size:35px;
@@ -267,18 +203,22 @@ header h1{
 
 
 
-/* ================= MODAL ================= */
+
+
+/* MODAL */
 
 
 .modal{
 
     display:none;
     position:fixed;
-    inset:0;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
     background:rgba(0,0,0,0.5);
     justify-content:center;
     align-items:center;
-    z-index:1000;
 
 }
 
@@ -287,11 +227,14 @@ header h1{
 .modal-content{
 
     background:white;
-    width:750px;
+    width:700px;
     padding:25px;
     border-radius:15px;
+    max-height:90vh;
+    overflow-y:auto;
 
 }
+
 
 
 
@@ -317,7 +260,9 @@ header h1{
 
 
 
-/* ================= FORM ================= */
+
+
+/* FORM */
 
 
 .form-grid{
@@ -340,21 +285,21 @@ header h1{
 
 
 
-.input-group label{
+.input-group input,
+.input-group select,
+.input-group textarea{
 
-    font-weight:500;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
 
 }
 
 
 
-.input-group input,
-.input-group select{
+.full-width{
 
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:8px;
-    outline:none;
+    grid-column:span 2;
 
 }
 
@@ -362,23 +307,10 @@ header h1{
 
 .button-group{
 
+    margin-top:20px;
     display:flex;
     justify-content:flex-end;
     gap:15px;
-    margin-top:25px;
-
-}
-
-
-
-.saveBtn{
-
-    background:#16a34a;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:8px;
-    cursor:pointer;
 
 }
 
@@ -386,20 +318,14 @@ header h1{
 
 .resetBtn{
 
-    background:#dc2626;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:8px;
-    cursor:pointer;
+    background:#64748b;
 
 }
 
 
 
 
-
-/* ================= TABLE ================= */
+/* TABLE */
 
 
 .table-section{
@@ -407,8 +333,10 @@ header h1{
     background:white;
     padding:25px;
     border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
 
 }
+
 
 
 
@@ -423,6 +351,7 @@ header h1{
 
 
 
+
 .table-actions{
 
     display:flex;
@@ -432,32 +361,15 @@ header h1{
 
 
 
-.table-actions select,
-.table-actions button{
+.table-actions input,
+.table-actions select{
 
     padding:10px;
+    border:1px solid #ddd;
     border-radius:8px;
 
 }
 
-
-
-.table-actions select{
-
-    border:1px solid #ddd;
-
-}
-
-
-
-.table-actions button{
-
-    background:#2563eb;
-    color:white;
-    border:none;
-    cursor:pointer;
-
-}
 
 
 
@@ -479,28 +391,21 @@ table{
 
 
 
-thead{
+th{
 
     background:#2563eb;
     color:white;
+    padding:14px;
 
 }
 
 
 
-th,td{
+td{
 
-    padding:15px;
+    padding:12px;
     text-align:center;
     border-bottom:1px solid #ddd;
-
-}
-
-
-
-tbody tr:hover{
-
-    background:#f1f5f9;
 
 }
 
@@ -509,13 +414,15 @@ tbody tr:hover{
 .empty{
 
     text-align:center;
-    padding:30px;
-    color:#777;
+    padding:20px;
 
 }
 
 
 
+
+
+/* RESPONSIVE */
 
 
 @media(max-width:900px){
@@ -528,6 +435,7 @@ grid-template-columns:repeat(2,1fr);
 }
 
 
+
 .sidebar{
 
 width:80px;
@@ -535,10 +443,40 @@ width:80px;
 }
 
 
-.main{
 
-margin-left:80px;
-width:calc(100% - 80px);
+.sidebar h2{
+
+display:none;
+
+}
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.form-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.full-width{
+
+grid-column:span 1;
 
 }
 

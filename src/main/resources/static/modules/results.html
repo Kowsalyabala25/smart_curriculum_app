@@ -1,229 +1,872 @@
-<div class="module-container">
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Student Results Management</h2>
+<head>
 
-<div class="student-form">
+<meta charset="UTF-8">
 
-<input type="text" id="rollNo" placeholder="Roll No">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<input type="text" id="studentName" placeholder="Student Name">
 
-<input type="number" id="mark1" placeholder="Subject 1">
+<title>Result Management | Smart ERP</title>
 
-<input type="number" id="mark2" placeholder="Subject 2">
 
-<input type="number" id="mark3" placeholder="Subject 3">
 
-<input type="number" id="mark4" placeholder="Subject 4">
+<link rel="stylesheet" href="../css/results.css">
 
-<input type="number" id="mark5" placeholder="Subject 5">
 
-<button onclick="addResult()">
 
-Publish Result
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-</button>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+
+<h2>Smart ERP</h2>
+
 
 </div>
 
-<br>
+
+
+
+
+<ul>
+
+
+
+<li onclick="location.href='../dashboard.html'">
+
+<i class="fa-solid fa-gauge"></i>
+
+Dashboard
+
+</li>
+
+
+
+
+<li onclick="location.href='students.html'">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Students
+
+</li>
+
+
+
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Faculty
+
+</li>
+
+
+
+
+<li onclick="location.href='attendance.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</li>
+
+
+
+
+<li onclick="location.href='curriculum.html'">
+
+<i class="fa-solid fa-book-open"></i>
+
+Curriculum
+
+</li>
+
+
+
+
+<li onclick="location.href='activities.html'">
+
+<i class="fa-solid fa-trophy"></i>
+
+Activities
+
+</li>
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Results
+
+</li>
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-column"></i>
+
+Reports
+
+</li>
+
+
+
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</li>
+
+
+
+</ul>
+
+
+
+</aside>
+
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+
+<div class="main">
+
+
+
+<header>
+
+
+
+<div>
+
+
+<h1>
+
+Result Management
+
+</h1>
+
+
+</div>
+
+
+
+
+<div>
+
+
+<button class="addBtn" id="openModal">
+
+
+<i class="fa-solid fa-plus"></i>
+
+
+Add Result
+
+
+</button>
+
+
+</div>
+
+
+
+</header>
+<!-- RESULT SUMMARY CARDS -->
+
+
+<section class="cards">
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="totalResults">0</h3>
+
+<p>Total Results</p>
+
+</div>
+
+
+<i class="fa-solid fa-file-lines"></i>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="passCount">0</h3>
+
+<p>Passed Students</p>
+
+</div>
+
+
+<i class="fa-solid fa-circle-check"></i>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="failCount">0</h3>
+
+<p>Failed Students</p>
+
+</div>
+
+
+<i class="fa-solid fa-circle-xmark"></i>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="averagePercentage">0%</h3>
+
+<p>Average Percentage</p>
+
+</div>
+
+
+<i class="fa-solid fa-chart-line"></i>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ADD RESULT MODAL -->
+
+
+<div class="modal" id="resultModal">
+
+
+
+<div class="modal-content">
+
+
+
+
+
+<div class="modal-header">
+
+
+<h2>
+
+<i class="fa-solid fa-file-circle-plus"></i>
+
+Add Result
+
+</h2>
+
+
+
+<span class="close" id="closeModal">
+
+&times;
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<form id="resultForm">
+
+
+
+<div class="form-grid">
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Student Roll Number</label>
+
 
 <input
+
 type="text"
+
+id="rollNo"
+
+placeholder="22CSE001"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Student Name</label>
+
+
+<input
+
+type="text"
+
+id="studentName"
+
+placeholder="Student Name"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Department</label>
+
+
+
+<select id="department">
+
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>MECH</option>
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Semester</label>
+
+
+
+<select id="semester">
+
+
+<option>Semester 1</option>
+
+<option>Semester 2</option>
+
+<option>Semester 3</option>
+
+<option>Semester 4</option>
+
+<option>Semester 5</option>
+
+<option>Semester 6</option>
+
+<option>Semester 7</option>
+
+<option>Semester 8</option>
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Subject</label>
+
+
+<input
+
+type="text"
+
+id="subject"
+
+placeholder="Java Programming"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Marks Obtained</label>
+
+
+<input
+
+type="number"
+
+id="marks"
+
+max="100"
+
+placeholder="85"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Total Marks</label>
+
+
+<input
+
+type="number"
+
+id="totalMarks"
+
+value="100"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Exam Type</label>
+
+
+
+<select id="examType">
+
+
+<option>Internal</option>
+
+<option>Model Exam</option>
+
+<option>Semester Exam</option>
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="button-group">
+
+
+
+<button
+
+type="reset"
+
+class="resetBtn">
+
+
+Reset
+
+
+</button>
+
+
+
+
+
+
+
+<button
+
+type="submit"
+
+class="saveBtn">
+
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+
+Save Result
+
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+</form>
+
+
+
+
+</div>
+
+
+</div>
+<!-- RESULT TABLE -->
+
+
+<section class="table-section">
+
+
+<div class="table-header">
+
+
+<h2>
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Student Results
+
+</h2>
+
+
+
+
+
+<div class="table-actions">
+
+
+
+<select id="filterDepartment">
+
+
+<option value="">
+
+All Departments
+
+</option>
+
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+<option>MECH</option>
+
+
+</select>
+
+
+
+
+
+
+<input
+
+type="text"
+
 id="searchResult"
-placeholder="Search Student..."
-onkeyup="searchResult()">
 
-<br><br>
+placeholder="Search Student...">
 
-<table>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="table-container">
+
+
+
+<table id="resultTable">
+
+
 
 <thead>
 
+
 <tr>
+
 
 <th>Roll No</th>
 
+
 <th>Name</th>
 
-<th>Total</th>
+
+<th>Department</th>
+
+
+<th>Semester</th>
+
+
+<th>Subject</th>
+
+
+<th>Marks</th>
+
 
 <th>Percentage</th>
 
+
 <th>Grade</th>
 
-<th>Result</th>
+
+<th>Status</th>
+
 
 <th>Action</th>
 
+
+
 </tr>
+
 
 </thead>
 
-<tbody id="resultTable">
 
-</tbody>
 
-</table>
 
-</div>
 
-<script>
 
-let resultList=[];
 
-function addResult(){
 
-let m1=Number(document.getElementById("mark1").value);
+<tbody id="resultTableBody">
 
-let m2=Number(document.getElementById("mark2").value);
-
-let m3=Number(document.getElementById("mark3").value);
-
-let m4=Number(document.getElementById("mark4").value);
-
-let m5=Number(document.getElementById("mark5").value);
-
-let total=m1+m2+m3+m4+m5;
-
-let percentage=(total/5).toFixed(2);
-
-let grade="";
-
-let result="PASS";
-
-if(percentage>=90){
-
-grade="A+";
-
-}else if(percentage>=80){
-
-grade="A";
-
-}else if(percentage>=70){
-
-grade="B";
-
-}else if(percentage>=60){
-
-grade="C";
-
-}else if(percentage>=50){
-
-grade="D";
-
-}else{
-
-grade="F";
-
-result="FAIL";
-
-}
-
-let student={
-
-rollNo:document.getElementById("rollNo").value,
-
-name:document.getElementById("studentName").value,
-
-total:total,
-
-percentage:percentage,
-
-grade:grade,
-
-result:result
-
-};
-
-resultList.push(student);
-
-loadResults();
-
-clearResultForm();
-
-}
-
-function loadResults(){
-
-let table=document.getElementById("resultTable");
-
-table.innerHTML="";
-
-resultList.forEach((r,index)=>{
-
-table.innerHTML+=`
 
 <tr>
 
-<td>${r.rollNo}</td>
 
-<td>${r.name}</td>
+<td colspan="10" class="empty">
 
-<td>${r.total}</td>
 
-<td>${r.percentage}%</td>
-
-<td>${r.grade}</td>
-
-<td>${r.result}</td>
-
-<td>
-
-<button onclick="deleteResult(${index})">
-
-Delete
-
-</button>
+No Results Added
 
 </td>
 
+
 </tr>
 
-`;
 
-});
 
-}
+</tbody>
 
-function deleteResult(index){
 
-resultList.splice(index,1);
 
-loadResults();
 
-}
+</table>
 
-function clearResultForm(){
 
-document.getElementById("rollNo").value="";
 
-document.getElementById("studentName").value="";
+</div>
 
-document.getElementById("mark1").value="";
 
-document.getElementById("mark2").value="";
 
-document.getElementById("mark3").value="";
+</section>
 
-document.getElementById("mark4").value="";
 
-document.getElementById("mark5").value="";
 
-}
 
-function searchResult(){
 
-let input=document.getElementById("searchResult").value.toLowerCase();
 
-let rows=document.querySelectorAll("#resultTable tr");
 
-rows.forEach(row=>{
 
-row.style.display=row.innerText.toLowerCase().includes(input)?"":"none";
 
-});
+</div>
 
-}
+<!-- END MAIN -->
 
-</script>
+
+
+</div>
+
+<!-- END CONTAINER -->
+
+
+
+
+
+
+
+<script src="../js/results.js"></script>
+
+
+
+</body>
+
+</html>

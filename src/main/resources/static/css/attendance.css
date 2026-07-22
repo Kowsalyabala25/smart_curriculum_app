@@ -23,7 +23,7 @@ body{
 
 
 
-/* ================= SIDEBAR ================= */
+/* SIDEBAR */
 
 
 .sidebar{
@@ -31,11 +31,10 @@ body{
     width:260px;
     background:#111827;
     color:white;
-    padding:20px;
-    position:fixed;
-    height:100vh;
+    padding:25px;
 
 }
+
 
 
 .logo{
@@ -50,14 +49,16 @@ body{
 
 .logo i{
 
-    font-size:32px;
+    font-size:30px;
+
+    color:#38bdf8;
 
 }
 
 
 .logo h2{
 
-    font-size:24px;
+    font-size:22px;
 
 }
 
@@ -71,23 +72,22 @@ body{
 
 
 
-.sidebar ul li{
+.sidebar li{
 
     padding:15px;
     margin:8px 0;
     border-radius:10px;
     cursor:pointer;
     display:flex;
-    align-items:center;
     gap:15px;
-    transition:0.3s;
+    align-items:center;
 
 }
 
 
 
-.sidebar ul li:hover,
-.sidebar ul .active{
+.sidebar li:hover,
+.sidebar .active{
 
     background:#2563eb;
 
@@ -95,32 +95,18 @@ body{
 
 
 
-.sidebar ul li i{
-
-    width:20px;
-
-}
 
 
-
-
-
-/* ================= MAIN ================= */
+/* MAIN */
 
 
 .main{
 
-    margin-left:260px;
-    width:calc(100% - 260px);
+    flex:1;
     padding:25px;
 
 }
 
-
-
-
-
-/* HEADER */
 
 
 header{
@@ -133,29 +119,6 @@ header{
 }
 
 
-.left{
-
-    display:flex;
-    align-items:center;
-    gap:20px;
-
-}
-
-
-
-.left button{
-
-    border:none;
-    background:#2563eb;
-    color:white;
-    padding:10px 14px;
-    border-radius:8px;
-    cursor:pointer;
-
-}
-
-
-
 header h1{
 
     font-size:28px;
@@ -164,33 +127,12 @@ header h1{
 
 
 
-.right{
 
-    display:flex;
-    align-items:center;
-    gap:20px;
+#attendanceDate{
 
-}
-
-
-
-.search-box{
-
-    background:white;
-    padding:10px 15px;
-    border-radius:10px;
-    display:flex;
-    gap:10px;
-    align-items:center;
-
-}
-
-
-
-.search-box input{
-
-    border:none;
-    outline:none;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ddd;
 
 }
 
@@ -198,23 +140,7 @@ header h1{
 
 
 
-.addBtn{
-
-    background:#2563eb;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:15px;
-
-}
-
-
-
-
-
-/* ================= CARDS ================= */
+/* CARDS */
 
 
 .cards{
@@ -250,15 +176,6 @@ header h1{
 }
 
 
-
-.card p{
-
-    color:#6b7280;
-
-}
-
-
-
 .card i{
 
     font-size:35px;
@@ -270,195 +187,119 @@ header h1{
 
 
 
-/* ================= MODAL ================= */
+/* FACE SECTION */
 
 
-.modal{
-
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.5);
-    justify-content:center;
-    align-items:center;
-    z-index:1000;
-
-}
+.face-section,
+.face-register,
+.table-section{
 
 
-
-.modal-content{
-
-    width:750px;
     background:white;
     padding:25px;
     border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
 
 }
 
 
 
-.modal-header{
+.face-header h2,
+.table-header h2{
+
+
+    color:#111827;
+
+}
+
+
+
+
+.controls{
 
     display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
+    gap:15px;
+    margin:20px 0;
+
 
 }
 
 
 
-.close{
-
-    font-size:30px;
-    cursor:pointer;
-
-}
-
-
-
-
-
-/* FORM */
-
-
-.form-grid{
-
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:20px;
-
-}
-
-
-
-.input-group{
-
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-
-}
-
-
-
-.input-group label{
-
-    font-weight:500;
-
-}
-
-
-
+.controls select,
 .input-group input,
 .input-group select{
+
 
     padding:12px;
     border:1px solid #ddd;
     border-radius:8px;
-    outline:none;
 
 }
 
 
 
+button{
 
-
-.button-group{
-
-    display:flex;
-    justify-content:flex-end;
-    gap:15px;
-    margin-top:25px;
-
-}
-
-
-
-.saveBtn{
-
-    background:#16a34a;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:8px;
-    cursor:pointer;
-
-}
-
-
-
-.resetBtn{
-
-    background:#dc2626;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:8px;
-    cursor:pointer;
-
-}
-
-
-
-
-
-/* ================= TABLE ================= */
-
-
-.table-section{
-
-    background:white;
-    padding:25px;
-    border-radius:15px;
-
-}
-
-
-
-.table-header{
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-
-}
-
-
-
-.table-actions{
-
-    display:flex;
-    gap:15px;
-
-}
-
-
-
-.table-actions select,
-.table-actions button{
-
-    padding:10px;
-    border-radius:8px;
-    border:1px solid #ddd;
-
-}
-
-
-
-.table-actions button{
 
     background:#2563eb;
     color:white;
     border:none;
+    padding:12px 20px;
+    border-radius:8px;
     cursor:pointer;
+
 
 }
 
 
 
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+
+
+
+/* CAMERA */
+
+
+.camera-box{
+
+
+    text-align:center;
+
+}
+
+
+
+video{
+
+    border-radius:15px;
+    border:4px solid #2563eb;
+
+}
+
+
+
+#recognitionStatus{
+
+
+    margin:15px;
+    font-weight:600;
+
+}
+
+
+
+
+
+/* TABLE */
 
 
 .table-container{
@@ -478,18 +319,18 @@ table{
 
 
 
-thead{
+th{
 
     background:#2563eb;
     color:white;
+    padding:14px;
 
 }
 
 
+td{
 
-th,td{
-
-    padding:15px;
+    padding:12px;
     text-align:center;
     border-bottom:1px solid #ddd;
 
@@ -497,23 +338,53 @@ th,td{
 
 
 
-tbody tr:hover{
-
-    background:#f1f5f9;
-
-}
-
-
 
 .empty{
 
     text-align:center;
-    padding:30px;
-    color:#777;
+    padding:20px;
 
 }
 
 
+
+
+
+/* REGISTER FORM */
+
+
+.register-form{
+
+    display:flex;
+    gap:20px;
+    align-items:end;
+    flex-wrap:wrap;
+
+}
+
+
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+}
+
+
+
+.input-group label{
+
+    font-weight:600;
+
+}
+
+
+
+
+
+/* RESPONSIVE */
 
 
 @media(max-width:900px){
@@ -533,14 +404,34 @@ width:80px;
 }
 
 
-.main{
+.sidebar h2,
+.sidebar li{
 
-margin-left:80px;
-width:calc(100% - 80px);
+font-size:0;
+
+}
+
 
 }
 
 
 
+@media(max-width:600px){
+
+
+.cards{
+
+grid-template-columns:1fr;
+
 }
 
+
+
+.controls{
+
+flex-direction:column;
+
+}
+
+
+}

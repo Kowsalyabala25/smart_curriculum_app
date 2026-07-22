@@ -1,74 +1,61 @@
 package com.example.smartapp.service;
 
 import com.example.smartapp.model.User;
+import com.example.smartapp.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class UserService {
 
-    private final List<User> users = new ArrayList<>();
-
-    public UserService() {
-
-        // Default Admin
-        users.add(new User("admin", "admin123", "admin"));
-
-        // Default Student
-        users.add(new User("student", "student123", "student"));
-
-        // Default Faculty
-        users.add(new User("faculty", "faculty123", "faculty"));
-
-        // Default Parent
-        users.add(new User("parent", "parent123", "parent"));
-
-    }
+    @Autowired
+    private UserRepository userRepository;
 
     // ==========================
     // Register User
     // ==========================
-
     public boolean register(User user) {
 
-        for (User u : users) {
+        User existingUser = userRepository.findByUsername(user.getUsername());
 
-            if (u.getUsername().equalsIgnoreCase(user.getUsername())) {
-
-                return false;
-
-            }
-
+        if (existingUser != null) {
+            return false;
         }
 
-        users.add(user);
-
+        userRepository.save(user);
         return true;
-
     }
 
     // ==========================
     // Login User
     // ==========================
-
     public User login(String username, String password, String role) {
 
-        for (User user : users) {
+        System.out.println("========== LOGIN DEBUG ==========");
+        System.out.println("Entered Username : " + username);
+        System.out.println("Entered Password : " + password);
+        System.out.println("Entered Role     : " + role);
 
-            if (user.getUsername().equals(username)
-                    && user.getPassword().equals(password)
-                    && user.getRole().equalsIgnoreCase(role)) {
+        User user = userRepository.findByUsername(username);
 
-                return user;
+        if (user == null) {
+            System.out.println("User not found in database.");
+            return null;
+        }
 
-            }
+        System.out.println("Database Username : " + user.getUsername());
+        System.out.println("Database Password : " + user.getPassword());
+        System.out.println("Database Role     : " + user.getRole());
+
+        if (user.getPassword().equals(password)
+                && user.getRole().equals(role)) {
+
+            System.out.println("Login Successful");
+            return user;
 
         }
 
+        System.out.println("Password or Role does not match.");
         return null;
-
     }
-
 }

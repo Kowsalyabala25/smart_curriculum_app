@@ -2,84 +2,72 @@ package com.example.smartapp.controller;
 
 import com.example.smartapp.model.User;
 import com.example.smartapp.service.UserService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
 
-
 @RestController
 @RequestMapping("/auth")
-@CrossOrigin(origins="*")
+@CrossOrigin(origins = "*")
 public class AuthController {
-
 
     @Autowired
     private UserService userService;
 
-
-
     @PostMapping("/register")
-    public Map<String,String> register(
-            @RequestBody User user
-    ){
+    public Map<String, String> register(@RequestBody User user) {
 
-        Map<String,String> response = new HashMap<>();
+        Map<String, String> response = new HashMap<>();
 
         boolean result = userService.register(user);
 
-
-        if(result){
-
-            response.put("status","success");
-            response.put("message","Account created successfully");
-
+        if (result) {
+            response.put("status", "success");
+            response.put("message", "Registration Successful");
+        } else {
+            response.put("status", "failed");
+            response.put("message", "Username already exists");
         }
-        else{
-
-            response.put("status","failed");
-            response.put("message","Username already exists");
-
-        }
-
 
         return response;
     }
-
-
 
     @PostMapping("/login")
-    public Map<String,String> login(
-            @RequestBody User user
-    ){
+public Map<String, String> login(@RequestBody User user) {
 
-        Map<String,String> response = new HashMap<>();
+    System.out.println("=================================");
+    System.out.println("Username: " + user.getUsername());
+    System.out.println("Password: " + user.getPassword());
+    System.out.println("Role: " + user.getRole());
 
+    Map<String, String> response = new HashMap<>();
 
-        User loggedUser = userService.login(
-                user.getUsername(),
-                user.getPassword(),
-                user.getRole()
-        );
+    User loggedUser = userService.login(
+            user.getUsername(),
+            user.getPassword(),
+            user.getRole()
+    );
 
+    if (loggedUser != null) {
 
-        if(loggedUser != null){
+        System.out.println("LOGIN SUCCESS");
 
-            response.put("status","success");
-            response.put("role",loggedUser.getRole());
-            response.put("message","Login successful");
+        response.put("status", "success");
+        response.put("role", loggedUser.getRole());
+        response.put("message", "Login Successful");
 
-        }
-        else{
+    } else {
 
-            response.put("status","failed");
-            response.put("message","Invalid login details");
+        System.out.println("LOGIN FAILED");
 
-        }
+        response.put("status", "failed");
+        response.put("message", "Invalid Username, Password or Role");
 
-
-        return response;
     }
+
+    return response;
+}
+
 }

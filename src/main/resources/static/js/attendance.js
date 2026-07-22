@@ -1,479 +1,492 @@
-alert("JS WORKING");
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded",()=>{
 
 
-    const modal = document.getElementById("attendanceModal");
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
 
-    const openBtn = document.getElementById("openAttendanceModal");
+const startCamera =
+document.getElementById("startCamera");
 
-    const closeBtn = document.getElementById("closeAttendanceModal");
+const captureFace =
+document.getElementById("captureFace");
 
-    const form = document.getElementById("attendanceForm");
+const markAttendance =
+document.getElementById("markAttendance");
 
 
-    let attendanceList =
-    JSON.parse(localStorage.getItem("attendanceList")) || [];
+let registeredFaces =
+JSON.parse(localStorage.getItem("registeredFaces")) || [];
 
 
+let attendanceList =
+JSON.parse(localStorage.getItem("attendanceList")) || [];
 
 
-    // ================= OPEN MODAL =================
 
 
-    openBtn.onclick=function(){
+// LOAD FACE MODELS
 
-        modal.style.display="flex";
+async function loadModels(){
 
-    };
+await faceapi.nets.tinyFaceDetector.loadFromUri(
+"../models"
+);
 
 
+await faceapi.nets.faceLandmark68Net.loadFromUri(
+"../models"
+);
 
 
-    // ================= CLOSE MODAL =================
+await faceapi.nets.faceRecognitionNet.loadFromUri(
+"../models"
+);
 
 
-    closeBtn.onclick=function(){
+console.log("Face models loaded");
 
-        modal.style.display="none";
+}
 
-    };
 
+loadModels();
 
 
 
 
-    // ================= SAVE ATTENDANCE =================
 
 
-    form.addEventListener("submit",function(e){
+// START CAMERA
 
 
-        e.preventDefault();
+startCamera.addEventListener("click",async()=>{
 
 
+try{
 
-        let attendance={
 
+let stream =
+await navigator.mediaDevices.getUserMedia({
 
-            rollNo:
-            document.getElementById("rollNo").value,
+video:true
 
+});
 
-            name:
-            document.getElementById("studentName").value,
 
+video.srcObject=stream;
 
-            department:
-            document.getElementById("studentDepartment").value,
 
+document.getElementById("recognitionStatus")
+.innerHTML="Camera Started";
 
-            date:
-            document.getElementById("attendanceDate").value,
 
+}
 
-            status:
-            document.getElementById("attendanceStatus").value
+catch(error){
 
 
-        };
+alert("Camera permission denied");
 
 
+}
 
 
-        attendanceList.push(attendance);
+});
 
 
 
-        localStorage.setItem(
-            "attendanceList",
-            JSON.stringify(attendanceList)
-        );
 
 
 
-        loadAttendance();
 
+// REGISTER FACE
 
-        updateCards();
 
+captureFace.addEventListener("click", async () => {
 
+    
 
-        form.reset();
+let studentId =
+document.getElementById("studentId").value;
 
 
-        modal.style.display="none";
+let studentName =
+document.getElementById("studentName").value;
 
 
 
-        alert("Attendance Saved Successfully");
+if(!studentId || !studentName){
 
+alert("Enter student details");
 
-    });
+return;
 
+}
 
 
 
+let detection =
+await faceapi
+.detectSingleFace(
+video,
+new faceapi.TinyFaceDetectorOptions()
+)
+.withFaceLandmarks()
+.withFaceDescriptor();
 
 
-    // ================= DISPLAY TABLE =================
 
+if(!detection){
 
-    function loadAttendance(){
 
+alert("Face not detected");
 
-        const tableBody =
-        document.getElementById("attendanceTableBody");
+return;
 
 
-        tableBody.innerHTML="";
+}
 
 
 
-        if(attendanceList.length===0){
+let student={
 
 
-            tableBody.innerHTML=`
+id:studentId,
 
-            <tr>
+name:studentName,
 
-            <td colspan="6" class="empty">
+department:
+document.getElementById("studentDepartment").value,
 
-            No Attendance Added
 
-            </td>
+descriptor:
+Array.from(detection.descriptor)
 
-            </tr>
 
-            `;
 
+};
 
-            return;
 
-        }
 
+registeredFaces.push(student);
 
 
 
-        attendanceList.forEach((item,index)=>{
+localStorage.setItem(
 
+"registeredFaces",
 
-            let row=document.createElement("tr");
+JSON.stringify(registeredFaces)
 
+);
 
 
-            row.innerHTML=`
 
-            <td>${item.rollNo}</td>
+alert(
+"Face Registered Successfully"
+);
 
-            <td>${item.name}</td>
 
-            <td>${item.department}</td>
 
-            <td>${item.date}</td>
+});
 
 
-            <td>
 
-            <span>
 
-            ${item.status}
 
-            </span>
 
-            </td>
 
 
-            <td>
+// VERIFY FACE AND MARK ATTENDANCE
 
 
-            <button onclick="deleteAttendance(${index})">
+markAttendance.addEventListener("click",async()=>{
 
-            <i class="fa-solid fa-trash"></i>
 
-            </button>
+let detection =
+await faceapi
+.detectSingleFace(
+video,
+new faceapi.TinyFaceDetectorOptions()
+)
+.withFaceLandmarks()
+.withFaceDescriptor();
 
 
-            </td>
 
+if(!detection){
 
-            `;
 
+alert("No face detected");
 
 
-            tableBody.appendChild(row);
+return;
 
 
+}
 
-        });
 
 
 
-    }
+let currentDescriptor =
+detection.descriptor;
 
 
 
+let matchStudent=null;
 
 
-    // ================= UPDATE CARDS =================
 
+registeredFaces.forEach(student=>{
 
-    function updateCards(){
 
+let distance =
+faceapi.euclideanDistance(
 
+currentDescriptor,
 
-        let total =
-        attendanceList.length;
+new Float32Array(student.descriptor)
 
+);
 
 
-        let present =
-        attendanceList.filter(
-            a=>a.status==="Present"
-        ).length;
 
+if(distance < 0.6){
 
+matchStudent=student;
 
-        let absent =
-        attendanceList.filter(
-            a=>a.status==="Absent"
-        ).length;
+}
 
 
+});
 
-        let percentage=0;
 
 
-        if(total>0){
 
-            percentage =
-            ((present/total)*100)
-            .toFixed(1);
 
-        }
+if(matchStudent){
 
 
 
+let today =
+new Date()
+.toLocaleDateString();
 
-        document.getElementById("totalStudents")
-        .innerText=total;
 
 
+let record={
 
-        document.getElementById("presentCount")
-        .innerText=present;
 
+id:matchStudent.id,
 
+name:matchStudent.name,
 
-        document.getElementById("absentCount")
-        .innerText=absent;
+department:matchStudent.department,
 
+date:today,
 
+status:"Present",
 
-        document.getElementById("attendancePercentage")
-        .innerText=
-        percentage+"%";
+time:
+new Date()
+.toLocaleTimeString()
 
 
+};
 
-    }
 
 
+attendanceList.push(record);
 
 
 
-    // ================= DELETE =================
+localStorage.setItem(
 
+"attendanceList",
 
-    window.deleteAttendance=function(index){
+JSON.stringify(attendanceList)
 
+);
 
 
-        if(confirm("Delete this attendance record?")){
 
+alert(
+matchStudent.name+
+" Attendance Marked"
+);
 
-            attendanceList.splice(index,1);
 
 
+loadAttendance();
 
-            localStorage.setItem(
-                "attendanceList",
-                JSON.stringify(attendanceList)
-            );
 
 
+updateDashboard();
 
-            loadAttendance();
 
-            updateCards();
 
+}
 
-        }
+else{
 
 
-    };
+alert(
+"Face Not Recognized"
+);
 
 
+}
 
 
 
+});
 
 
-    // ================= SEARCH =================
 
 
-    document
-    .getElementById("searchAttendance")
-    .addEventListener("keyup",function(){
 
 
-        let value=this.value.toLowerCase();
 
 
 
-        let rows=document
-        .querySelectorAll("#attendanceTableBody tr");
+function loadAttendance(){
 
 
+let body =
+document.getElementById(
+"attendanceTableBody"
+);
 
-        rows.forEach(row=>{
 
 
-            row.style.display =
-            row.innerText
-            .toLowerCase()
-            .includes(value)
-            ?
-            ""
-            :
-            "none";
+body.innerHTML="";
 
 
-        });
 
+if(attendanceList.length===0){
 
-    });
 
+body.innerHTML=`
 
+<tr>
 
+<td colspan="7">
 
+No Attendance Marked
 
+</td>
 
+</tr>
 
-    // ================= FILTER STATUS =================
+`;
 
 
-    document
-    .getElementById("filterStatus")
-    .addEventListener("change",function(){
+return;
 
 
+}
 
-        let value=this.value;
 
 
+attendanceList.forEach(a=>{
 
-        let rows=document
-        .querySelectorAll("#attendanceTableBody tr");
 
+let row=document.createElement("tr");
 
 
-        rows.forEach(row=>{
+row.innerHTML=`
 
+<td>${a.id}</td>
 
-            if(value===""){
+<td>${a.name}</td>
 
-                row.style.display="";
+<td>${a.department}</td>
 
-            }
+<td>III CSE A</td>
 
-            else{
+<td>${a.date}</td>
 
+<td>${a.status}</td>
 
-                row.style.display =
-                row.innerText.includes(value)
-                ?
-                ""
-                :
-                "none";
+<td>${a.time}</td>
 
+`;
 
-            }
 
 
+body.appendChild(row);
 
-        });
 
 
+});
 
-    });
 
+}
 
 
 
 
 
 
-    // ================= EXPORT CSV =================
 
 
-    document
-    .getElementById("exportAttendanceBtn")
-    .onclick=function(){
 
 
-        let csv =
-        "Roll No,Name,Department,Date,Status\n";
+function updateDashboard(){
 
 
+document.getElementById(
+"totalStudents"
+).innerText =
+registeredFaces.length;
 
-        attendanceList.forEach(a=>{
 
 
-            csv +=
-            `${a.rollNo},${a.name},${a.department},${a.date},${a.status}\n`;
+document.getElementById(
+"presentCount"
+).innerText =
+attendanceList.length;
 
 
-        });
 
+document.getElementById(
+"absentCount"
+).innerText =
+registeredFaces.length -
+attendanceList.length;
 
 
 
-        let file =
-        new Blob(
-            [csv],
-            {type:"text/csv"}
-        );
+let percentage=0;
 
 
+if(registeredFaces.length>0){
 
-        let link =
-        document.createElement("a");
 
+percentage =
+(
+attendanceList.length /
+registeredFaces.length
+)*100;
 
-        link.href =
-        URL.createObjectURL(file);
 
+}
 
 
-        link.download =
-        "attendance.csv";
 
+document.getElementById(
+"attendancePercentage"
+).innerText =
+percentage.toFixed(1)+"%";
 
 
-        link.click();
+}
 
 
 
-    };
 
+loadAttendance();
 
-
-
-
-
-    loadAttendance();
-
-    updateCards();
+updateDashboard();
 
 
 

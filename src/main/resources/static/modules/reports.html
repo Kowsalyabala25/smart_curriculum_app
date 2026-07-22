@@ -1,119 +1,517 @@
-<div class="module-container">
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Reports & Analytics</h2>
+<head>
 
-<div class="cards">
+<meta charset="UTF-8">
 
-<div class="card blue">
-<h3>Total Students</h3>
-<h2 id="rTotalStudents">0</h2>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Reports Dashboard | Smart ERP</title>
+
+
+
+<link rel="stylesheet" href="../css/reports.css">
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+
+<h2>Smart ERP</h2>
+
+
 </div>
 
-<div class="card green">
-<h3>Present</h3>
-<h2 id="rPresent">0</h2>
-</div>
 
-<div class="card red">
-<h3>Absent</h3>
-<h2 id="rAbsent">0</h2>
-</div>
 
-<div class="card orange">
-<h3>Attendance %</h3>
-<h2 id="rAttendance">0%</h2>
-</div>
 
-</div>
 
-<br>
+<ul>
 
-<div class="section">
 
-<h2>Report Actions</h2>
+<li onclick="location.href='../dashboard.html'">
 
-<button onclick="generateReport()">
-Generate Report
+<i class="fa-solid fa-gauge"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='students.html'">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+Students
+
+</li>
+
+
+
+<li onclick="location.href='faculty.html'">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Faculty
+
+</li>
+
+
+
+<li onclick="location.href='attendance.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</li>
+
+
+
+<li onclick="location.href='curriculum.html'">
+
+<i class="fa-solid fa-book-open"></i>
+
+Curriculum
+
+</li>
+
+
+
+<li onclick="location.href='activities.html'">
+
+<i class="fa-solid fa-trophy"></i>
+
+Activities
+
+</li>
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-chart-column"></i>
+
+Reports
+
+</li>
+
+
+
+<li onclick="location.href='../login.html'">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</li>
+
+
+
+</ul>
+
+
+
+</aside>
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<div class="main">
+
+
+
+<header>
+
+
+
+<h1>
+
+Reports Dashboard
+
+</h1>
+
+
+
+<button id="exportReport">
+
+
+<i class="fa-solid fa-download"></i>
+
+
+Export Report
+
+
 </button>
 
-<button onclick="exportPDF()">
-Export PDF
-</button>
 
-<button onclick="exportExcel()">
-Export Excel
-</button>
 
-</div>
+</header>
+<!-- REPORT SUMMARY CARDS -->
 
-<br>
 
-<div class="panel">
+<section class="cards">
 
-<h2>Summary</h2>
 
-<p id="reportSummary">
-Click "Generate Report" to view analytics.
-</p>
 
-</div>
+<div class="card">
+
+
+<div>
+
+<h3 id="facultyReport">0</h3>
+
+<p>Total Faculty</p>
 
 </div>
 
-<script>
 
-function generateReport(){
+<i class="fa-solid fa-chalkboard-user"></i>
 
-fetch("/students")
 
-.then(res=>res.json())
+</div>
 
-.then(data=>{
 
-let total=data.length;
 
-let present=0;
 
-let absent=0;
 
-data.forEach(s=>{
 
-if(s.status==="Present") present++;
 
-if(s.status==="Absent") absent++;
+<div class="card">
 
-});
 
-let percent= total==0 ? 0 : ((present/total)*100).toFixed(1);
+<div>
 
-document.getElementById("rTotalStudents").innerText=total;
+<h3 id="studentReport">0</h3>
 
-document.getElementById("rPresent").innerText=present;
+<p>Total Students</p>
 
-document.getElementById("rAbsent").innerText=absent;
+</div>
 
-document.getElementById("rAttendance").innerText=percent+"%";
 
-document.getElementById("reportSummary").innerText=
+<i class="fa-solid fa-user-graduate"></i>
 
-"System has "+total+" students with "+present+
 
-" present and "+absent+" absent. Overall attendance is "+percent+"%.";
+</div>
 
-});
 
-}
 
-function exportPDF(){
 
-alert("PDF Export feature will be added later");
 
-}
 
-function exportExcel(){
 
-alert("Excel Export feature will be added later");
+<div class="card">
 
-}
 
-</script>
+<div>
+
+<h3 id="attendanceReport">0%</h3>
+
+<p>Attendance Percentage</p>
+
+</div>
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div>
+
+<h3 id="activityReport">0</h3>
+
+<p>Total Activities</p>
+
+</div>
+
+
+<i class="fa-solid fa-trophy"></i>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- CHART SECTION -->
+
+
+<section class="charts">
+
+
+
+<div class="chart-box">
+
+
+<h2>
+
+Attendance Analysis
+
+</h2>
+
+
+
+<canvas id="attendanceChart"></canvas>
+
+
+</div>
+
+
+
+
+
+
+<div class="chart-box">
+
+
+<h2>
+
+Department Analysis
+
+</h2>
+
+
+
+<canvas id="departmentChart"></canvas>
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- DETAILED REPORT TABLE -->
+
+
+<section class="table-section">
+
+
+
+<div class="table-header">
+
+
+<h2>
+
+
+<i class="fa-solid fa-file-lines"></i>
+
+
+Summary Report
+
+
+</h2>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="table-container">
+
+
+<table>
+
+
+
+<thead>
+
+
+<tr>
+
+
+<th>Module</th>
+
+
+<th>Total Records</th>
+
+
+<th>Status</th>
+
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="reportTableBody">
+
+
+<tr>
+
+
+<td>Faculty</td>
+
+
+<td>0</td>
+
+
+<td>Available</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<td>Students</td>
+
+
+<td>0</td>
+
+
+<td>Available</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<td>Attendance</td>
+
+
+<td>0</td>
+
+
+<td>Available</td>
+
+
+</tr>
+
+
+
+<tr>
+
+
+<td>Activities</td>
+
+
+<td>0</td>
+
+
+<td>Available</td>
+
+
+</tr>
+
+
+
+</tbody>
+
+
+
+</table>
+
+
+</div>
+
+
+
+</section>
+</section>
+
+
+</div>
+
+<!-- END MAIN -->
+
+
+</div>
+
+<!-- END CONTAINER -->
+
+
+
+
+
+<script src="../js/reports.js"></script>
+
+
+
+</body>
+
+</html>

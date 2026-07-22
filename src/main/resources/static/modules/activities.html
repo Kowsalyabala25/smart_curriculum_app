@@ -4,11 +4,10 @@
 <head>
 
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
-Activities Management | Smart Curriculum Activity & Attendance App
-</title>
+<title>Activities Management | Smart ERP</title>
 
 
 <link rel="stylesheet" href="../css/activities.css">
@@ -31,7 +30,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 
 
-<!-- ================= SIDEBAR ================= -->
+<!-- SIDEBAR -->
 
 
 <aside class="sidebar">
@@ -61,6 +60,7 @@ Dashboard
 
 
 
+
 <li onclick="location.href='students.html'">
 
 <i class="fa-solid fa-user-graduate"></i>
@@ -68,6 +68,7 @@ Dashboard
 Students
 
 </li>
+
 
 
 
@@ -81,6 +82,7 @@ Faculty
 
 
 
+
 <li onclick="location.href='attendance.html'">
 
 <i class="fa-solid fa-calendar-check"></i>
@@ -91,6 +93,7 @@ Attendance
 
 
 
+
 <li onclick="location.href='curriculum.html'">
 
 <i class="fa-solid fa-book-open"></i>
@@ -98,6 +101,7 @@ Attendance
 Curriculum
 
 </li>
+
 
 
 
@@ -141,9 +145,7 @@ Logout
 
 
 
-
-
-<!-- ================= MAIN ================= -->
+<!-- MAIN -->
 
 
 <div class="main">
@@ -154,14 +156,6 @@ Logout
 
 
 <div class="left">
-
-
-<button id="menuBtn">
-
-<i class="fa-solid fa-bars"></i>
-
-</button>
-
 
 
 <h1>
@@ -176,33 +170,13 @@ Activities Management
 
 
 
-
 <div class="right">
 
 
-<div class="search-box">
-
-
-<i class="fa fa-search"></i>
-
-
-<input
-type="text"
-id="searchActivity"
-placeholder="Search Activity...">
-
-
-</div>
-
-
-
-
-
-<button class="addBtn" id="openActivityModal">
+<button class="addBtn" id="openModal">
 
 
 <i class="fa-solid fa-plus"></i>
-
 
 Add Activity
 
@@ -210,52 +184,31 @@ Add Activity
 </button>
 
 
-
 </div>
 
 
+
 </header>
-
-
-
-
-
-
-<!-- ================= SUMMARY CARDS ================= -->
-
+<!-- ACTIVITY SUMMARY CARDS -->
 
 <section class="cards">
 
 
-
 <div class="card">
-
 
 <div>
 
-<h3 id="totalActivities">
+<h3 id="totalActivities">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Total Activities
-
-</p>
-
+<p>Total Activities</p>
 
 </div>
 
 
-<i class="fa-solid fa-list-check"></i>
+<i class="fa-solid fa-trophy"></i>
 
 
 </div>
-
-
 
 
 
@@ -263,32 +216,19 @@ Total Activities
 
 <div class="card">
 
-
 <div>
 
-<h3 id="completedActivities">
+<h3 id="technicalCount">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Completed
-
-</p>
-
+<p>Technical Events</p>
 
 </div>
 
 
-<i class="fa-solid fa-circle-check"></i>
+<i class="fa-solid fa-code"></i>
 
 
 </div>
-
-
 
 
 
@@ -296,32 +236,19 @@ Completed
 
 <div class="card">
 
-
 <div>
 
-<h3 id="pendingActivities">
+<h3 id="studentParticipation">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Pending
-
-</p>
-
+<p>Total Participants</p>
 
 </div>
 
 
-<i class="fa-solid fa-clock"></i>
+<i class="fa-solid fa-user-group"></i>
 
 
 </div>
-
-
 
 
 
@@ -329,27 +256,16 @@ Pending
 
 <div class="card">
 
-
 <div>
 
-<h3 id="participantCount">
+<h3 id="certificateCount">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Participants
-
-</p>
-
+<p>Certificates Issued</p>
 
 </div>
 
 
-<i class="fa-solid fa-users"></i>
+<i class="fa-solid fa-certificate"></i>
 
 
 </div>
@@ -365,12 +281,10 @@ Participants
 
 
 
-
-<!-- ================= ADD ACTIVITY MODAL ================= -->
+<!-- ADD ACTIVITY MODAL -->
 
 
 <div class="modal" id="activityModal">
-
 
 
 <div class="modal-content">
@@ -390,7 +304,8 @@ Add Activity
 
 
 
-<span class="close" id="closeActivityModal">
+
+<span class="close" id="closeModal">
 
 &times;
 
@@ -409,25 +324,28 @@ Add Activity
 <form id="activityForm">
 
 
+
 <div class="form-grid">
 
 
 
 
 
+
 <div class="input-group">
 
 
-<label>
-
-Activity ID
-
-</label>
+<label>Activity ID</label>
 
 
 <input
+
 type="text"
+
 id="activityId"
+
+placeholder="ACT001"
+
 required>
 
 
@@ -438,19 +356,21 @@ required>
 
 
 
+
 <div class="input-group">
 
 
-<label>
-
-Activity Name
-
-</label>
+<label>Activity Name</label>
 
 
 <input
+
 type="text"
+
 id="activityName"
+
+placeholder="Hackathon"
+
 required>
 
 
@@ -465,51 +385,48 @@ required>
 <div class="input-group">
 
 
-<label>
-
-Activity Type
-
-</label>
+<label>Category</label>
 
 
-<select id="activityType">
+
+<select id="category">
 
 
-<option>
+<option value="Technical">
+
+Technical
+
+</option>
+
+
+<option value="Sports">
+
+Sports
+
+</option>
+
+
+<option value="Cultural">
+
+Cultural
+
+</option>
+
+
+<option value="Workshop">
 
 Workshop
 
 </option>
 
 
-<option>
+<option value="Seminar">
 
 Seminar
 
 </option>
 
 
-<option>
-
-Hackathon
-
-</option>
-
-
-<option>
-
-Competition
-
-</option>
-
-
-<option>
-
-Conference
-
-</option>
-
-
 </select>
 
 
@@ -524,75 +441,15 @@ Conference
 <div class="input-group">
 
 
-<label>
-
-Department
-
-</label>
-
-
-<select id="activityDepartment">
-
-
-<option>
-
-CSE
-
-</option>
-
-
-<option>
-
-IT
-
-</option>
-
-
-<option>
-
-ECE
-
-</option>
-
-
-<option>
-
-EEE
-
-</option>
-
-
-<option>
-
-AIDS
-
-</option>
-
-
-</select>
-
-
-</div>
-
-
-
-
-
-
-
-<div class="input-group">
-
-
-<label>
-
-Date
-
-</label>
+<label>Date</label>
 
 
 <input
+
 type="date"
+
 id="activityDate"
+
 required>
 
 
@@ -604,43 +461,21 @@ required>
 
 
 
-<div class="input-group">
-
-
-<label>
-
-Coordinator
-
-</label>
-
-
-<input
-type="text"
-id="coordinator"
-required>
-
-
-</div>
-
-
-
-
-
-
 
 <div class="input-group">
 
 
-<label>
-
-Venue
-
-</label>
+<label>Venue</label>
 
 
 <input
+
 type="text"
+
 id="venue"
+
+placeholder="Auditorium / Lab"
+
 required>
 
 
@@ -652,19 +487,21 @@ required>
 
 
 
+
 <div class="input-group">
 
 
-<label>
-
-Participants
-
-</label>
+<label>Faculty Coordinator</label>
 
 
 <input
-type="number"
-id="participants"
+
+type="text"
+
+id="coordinator"
+
+placeholder="Faculty Name"
+
 required>
 
 
@@ -679,19 +516,42 @@ required>
 <div class="input-group">
 
 
-<label>
-
-Status
-
-</label>
+<label>Student Count</label>
 
 
-<select id="activityStatus">
+<input
+
+type="number"
+
+id="participants"
+
+placeholder="50"
+
+required>
 
 
-<option value="Completed">
+</div>
 
-Completed
+
+
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Certificate Status</label>
+
+
+
+<select id="certificate">
+
+
+<option value="Issued">
+
+Issued
 
 </option>
 
@@ -703,6 +563,13 @@ Pending
 </option>
 
 
+<option value="Not Required">
+
+Not Required
+
+</option>
+
+
 </select>
 
 
@@ -712,7 +579,34 @@ Pending
 
 
 
+
+
+<div class="input-group full-width">
+
+
+<label>Description</label>
+
+
+<textarea
+
+id="description"
+
+rows="4"
+
+placeholder="Activity details">
+
+</textarea>
+
+
 </div>
+
+
+
+
+
+
+</div>
+
 
 
 
@@ -723,10 +617,14 @@ Pending
 
 
 <button
+
 type="reset"
+
 class="resetBtn">
 
+
 Reset
+
 
 </button>
 
@@ -734,8 +632,12 @@ Reset
 
 
 
+
+
 <button
+
 type="submit"
+
 class="saveBtn">
 
 
@@ -753,28 +655,21 @@ Save Activity
 
 
 
+
+
 </form>
 
 
 
-</div>
-
 
 </div>
 
 
-
-
-
-
-
-
-
-<!-- ================= ACTIVITY TABLE ================= -->
+</div>
+<!-- ACTIVITY TABLE -->
 
 
 <section class="table-section">
-
 
 
 <div class="table-header">
@@ -783,7 +678,6 @@ Save Activity
 <h2>
 
 <i class="fa-solid fa-trophy"></i>
-
 
 Activity List
 
@@ -796,28 +690,26 @@ Activity List
 <div class="table-actions">
 
 
-<select id="filterActivityStatus">
+
+<select id="filterCategory">
 
 
 <option value="">
 
-All Status
+All Categories
 
 </option>
 
 
-<option>
+<option>Technical</option>
 
-Completed
+<option>Sports</option>
 
-</option>
+<option>Cultural</option>
 
+<option>Workshop</option>
 
-<option>
-
-Pending
-
-</option>
+<option>Seminar</option>
 
 
 </select>
@@ -826,24 +718,22 @@ Pending
 
 
 
+<input
 
-<button id="exportActivityBtn">
+type="text"
 
+id="searchActivity"
 
-<i class="fa-solid fa-download"></i>
-
-
-Export CSV
-
-
-</button>
+placeholder="Search Activity...">
 
 
 
 </div>
 
 
+
 </div>
+
 
 
 
@@ -854,9 +744,7 @@ Export CSV
 <div class="table-container">
 
 
-
 <table id="activityTable">
-
 
 
 <thead>
@@ -865,44 +753,32 @@ Export CSV
 <tr>
 
 
-<th>
-ID
-</th>
+<th>ID</th>
 
 
-<th>
-Activity Name
-</th>
+<th>Activity Name</th>
 
 
-<th>
-Type
-</th>
+<th>Category</th>
 
 
-<th>
-Department
-</th>
+<th>Date</th>
 
 
-<th>
-Date
-</th>
+<th>Venue</th>
 
 
-<th>
-Coordinator
-</th>
+<th>Coordinator</th>
 
 
-<th>
-Status
-</th>
+<th>Participants</th>
 
 
-<th>
-Action
-</th>
+<th>Certificate</th>
+
+
+<th>Actions</th>
+
 
 
 </tr>
@@ -920,9 +796,11 @@ Action
 <tr>
 
 
-<td colspan="8" class="empty">
+<td colspan="9" class="empty">
+
 
 No Activities Added
+
 
 </td>
 
@@ -938,8 +816,8 @@ No Activities Added
 </table>
 
 
-
 </div>
+
 
 
 
@@ -949,18 +827,32 @@ No Activities Added
 
 
 
+
+
+
 </div>
 
+<!-- END MAIN -->
+
+
 
 </div>
 
+<!-- END CONTAINER -->
 
 
 
 
-<script src="js/activities.js"></script>
+
+
+<!-- JAVASCRIPT -->
+
+
+<script src="../js/activities.js"></script>
+
 
 
 </body>
+
 
 </html>

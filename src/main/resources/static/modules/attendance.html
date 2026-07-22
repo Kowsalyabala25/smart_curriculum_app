@@ -6,10 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
-Attendance Management | Smart Curriculum Activity & Attendance App
-</title>
-
+<title>Attendance Management | Smart ERP</title>
 
 <link rel="stylesheet" href="../css/attendance.css">
 
@@ -20,7 +17,6 @@ Attendance Management | Smart Curriculum Activity & Attendance App
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-
 </head>
 
 
@@ -30,8 +26,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <div class="container">
 
 
-<!-- ================= SIDEBAR ================= -->
-
+<!-- SIDEBAR -->
 
 <aside class="sidebar">
 
@@ -136,26 +131,15 @@ Logout
 
 
 
-
-<!-- ================= MAIN ================= -->
-
+<!-- MAIN -->
 
 <div class="main">
-
 
 
 <header>
 
 
 <div class="left">
-
-
-<button id="menuBtn">
-
-<i class="fa-solid fa-bars"></i>
-
-</button>
-
 
 
 <h1>
@@ -169,176 +153,86 @@ Attendance Management
 
 
 
-
 <div class="right">
 
 
-<div class="search-box">
-
-
-<i class="fa fa-search"></i>
-
-
-<input
-type="text"
-id="searchAttendance"
-placeholder="Search Student...">
+<input 
+type="date"
+id="attendanceDate">
 
 
 </div>
 
-
-
-
-<button class="addBtn" id="openAttendanceModal">
-
-
-<i class="fa-solid fa-plus"></i>
-
-
-Mark Attendance
-
-
-</button>
-
-
-
-</div>
 
 
 </header>
-
-
-
-
-
-<!-- ================= SUMMARY CARDS ================= -->
-
+<!-- ATTENDANCE SUMMARY CARDS -->
 
 <section class="cards">
 
 
-
 <div class="card">
-
 
 <div>
 
-<h3 id="totalStudents">
+<h3 id="totalStudents">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Total Students
-
-</p>
-
+<p>Total Students</p>
 
 </div>
-
 
 <i class="fa-solid fa-users"></i>
 
-
 </div>
-
-
 
 
 
 <div class="card">
 
-
 <div>
 
-<h3 id="presentCount">
+<h3 id="presentCount">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Present Today
-
-</p>
-
+<p>Present Today</p>
 
 </div>
-
 
 <i class="fa-solid fa-user-check"></i>
 
-
 </div>
-
-
 
 
 
 <div class="card">
 
-
 <div>
 
-<h3 id="absentCount">
+<h3 id="absentCount">0</h3>
 
-0
-
-</h3>
-
-
-<p>
-
-Absent Today
-
-</p>
-
+<p>Absent Today</p>
 
 </div>
-
 
 <i class="fa-solid fa-user-xmark"></i>
 
-
 </div>
-
 
 
 
 
 <div class="card">
 
-
 <div>
 
-<h3 id="attendancePercentage">
+<h3 id="attendancePercentage">0%</h3>
 
-0%
-
-</h3>
-
-
-<p>
-
-Attendance %
-
-</p>
-
+<p>Attendance %</p>
 
 </div>
-
 
 <i class="fa-solid fa-chart-line"></i>
 
-
 </div>
-
 
 
 </section>
@@ -347,218 +241,102 @@ Attendance %
 
 
 
-<!-- ================= ATTENDANCE MODAL ================= -->
+<!-- FACE RECOGNITION SECTION -->
 
 
-<div class="modal" id="attendanceModal">
+<section class="face-section">
 
 
-
-<div class="modal-content">
-
-
-
-<div class="modal-header">
+<div class="face-header">
 
 
 <h2>
 
-<i class="fa-solid fa-calendar-check"></i>
+<i class="fa-solid fa-camera"></i>
 
-Mark Attendance
+Face Recognition Attendance
 
 </h2>
 
 
-
-<span class="close" id="closeAttendanceModal">
-
-&times;
-
-</span>
-
-
-
 </div>
 
 
 
 
-
-<form id="attendanceForm">
-
-
-<div class="form-grid">
+<div class="controls">
 
 
-
-<div class="input-group">
-
-
-<label>
-
-Student Roll No
-
-</label>
-
-
-<input
-type="text"
-id="rollNo"
-required>
-
-
-</div>
-
-
-
-
-
-<div class="input-group">
-
-
-<label>
-
-Student Name
-
-</label>
-
-
-<input
-type="text"
-id="studentName"
-required>
-
-
-</div>
-
-
-
-
-
-<div class="input-group">
-
-
-<label>
-
-Department
-
-</label>
-
-
-<select id="studentDepartment">
+<select id="department">
 
 
 <option value="">
-
 Select Department
-
 </option>
 
 
-<option>
+<option>CSE</option>
 
-CSE
+<option>IT</option>
 
-</option>
+<option>ECE</option>
 
-
-<option>
-
-IT
-
-</option>
-
-
-<option>
-
-ECE
-
-</option>
-
-
-<option>
-
-EEE
-
-</option>
-
-
-<option>
-
-AIDS
-
-</option>
+<option>EEE</option>
 
 
 </select>
 
 
-</div>
+
+<select id="className">
 
 
-
-
-
-<div class="input-group">
-
-
-<label>
-
-Date
-
-</label>
-
-
-<input
-type="date"
-id="attendanceDate"
-required>
-
-
-</div>
-
-
-
-
-
-<div class="input-group">
-
-
-<label>
-
-Status
-
-</label>
-
-
-<select id="attendanceStatus">
-
-
-<option value="Present">
-
-Present
-
+<option value="">
+Select Class
 </option>
 
 
-<option value="Absent">
+<option>III CSE A</option>
 
-Absent
+<option>III CSE B</option>
 
-</option>
-
-
-<option value="Leave">
-
-Leave
-
-</option>
+<option>III IT</option>
 
 
 </select>
 
 
+
+<button id="startCamera">
+
+
+<i class="fa-solid fa-video"></i>
+
+Start Camera
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="camera-box">
+
+
+<video id="video" width="500" height="350" autoplay></video>
+
+
+<canvas id="canvas"></canvas>
+
+
+
+<div id="recognitionStatus">
+
+Camera not started
+
 </div>
 
 
@@ -568,56 +346,21 @@ Leave
 
 
 
-<div class="button-group">
+<button id="markAttendance">
 
 
-<button
-type="reset"
-class="resetBtn">
+<i class="fa-solid fa-check"></i>
 
-Reset
+Verify Face & Mark Attendance
 
 </button>
 
 
 
-
-<button
-type="submit"
-class="saveBtn">
-
-
-<i class="fa-solid fa-floppy-disk"></i>
-
-
-Save Attendance
-
-
-</button>
-
-
-
-</div>
-
-
-
-</form>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- ================= TABLE ================= -->
-
+</section>
+<!-- ATTENDANCE RECORD TABLE -->
 
 <section class="table-section">
-
 
 
 <div class="table-header">
@@ -625,74 +368,14 @@ Save Attendance
 
 <h2>
 
-<i class="fa-solid fa-list-check"></i>
+<i class="fa-solid fa-calendar-check"></i>
 
-
-Attendance List
-
+Attendance Records
 
 </h2>
 
 
-
-
-<div class="table-actions">
-
-
-<select id="filterStatus">
-
-
-<option value="">
-
-All Status
-
-</option>
-
-
-<option>
-
-Present
-
-</option>
-
-
-<option>
-
-Absent
-
-</option>
-
-
-<option>
-
-Leave
-
-</option>
-
-
-</select>
-
-
-
-
-<button id="exportAttendanceBtn">
-
-
-<i class="fa-solid fa-download"></i>
-
-
-Export CSV
-
-
-</button>
-
-
 </div>
-
-
-
-</div>
-
 
 
 
@@ -700,9 +383,7 @@ Export CSV
 <div class="table-container">
 
 
-
 <table id="attendanceTable">
-
 
 
 <thead>
@@ -710,35 +391,19 @@ Export CSV
 
 <tr>
 
+<th>Student ID</th>
 
-<th>
-Roll No
-</th>
+<th>Name</th>
 
+<th>Department</th>
 
-<th>
-Student Name
-</th>
+<th>Class</th>
 
+<th>Date</th>
 
-<th>
-Department
-</th>
+<th>Status</th>
 
-
-<th>
-Date
-</th>
-
-
-<th>
-Status
-</th>
-
-
-<th>
-Action
-</th>
+<th>Time</th>
 
 
 </tr>
@@ -748,16 +413,15 @@ Action
 
 
 
-
 <tbody id="attendanceTableBody">
 
 
 <tr>
 
 
-<td colspan="6" class="empty">
+<td colspan="7" class="empty">
 
-No Attendance Added
+No Attendance Marked
 
 </td>
 
@@ -765,12 +429,122 @@ No Attendance Added
 </tr>
 
 
-
 </tbody>
 
 
 
 </table>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- STUDENT FACE REGISTRATION -->
+
+
+<section class="face-register">
+
+
+<div class="table-header">
+
+
+<h2>
+
+<i class="fa-solid fa-user-plus"></i>
+
+Register Student Face
+
+</h2>
+
+
+</div>
+
+
+
+
+<div class="register-form">
+
+
+<div class="input-group">
+
+
+<label>Student ID</label>
+
+
+<input 
+type="text"
+id="studentId"
+placeholder="22CSE001">
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Student Name</label>
+
+
+<input
+type="text"
+id="studentName"
+placeholder="Student Name">
+
+
+</div>
+
+
+
+
+
+<div class="input-group">
+
+
+<label>Department</label>
+
+
+<select id="studentDepartment">
+
+
+<option>CSE</option>
+
+<option>IT</option>
+
+<option>ECE</option>
+
+<option>EEE</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<button id="captureFace">
+
+
+<i class="fa-solid fa-camera"></i>
+
+Capture Face
+
+
+</button>
 
 
 
@@ -783,15 +557,23 @@ No Attendance Added
 
 
 
-</div>
-
 
 </div>
 
 
+</div>
 
 
-<script src="/modules/js/attendance.js"></script>
+
+<!-- FACE API LIBRARY -->
+
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+
+<!-- YOUR JAVASCRIPT -->
+
+<script src="../js/attendance.js"></script>
+
 
 
 </body>

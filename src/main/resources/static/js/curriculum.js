@@ -1,561 +1,525 @@
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded",()=>{
 
 
-    const modal =
-    document.getElementById("curriculumModal");
+const curriculumForm =
+document.getElementById("curriculumForm");
 
 
-    const openBtn =
-    document.getElementById("openCurriculumModal");
+const curriculumModal =
+document.getElementById("curriculumModal");
 
 
-    const closeBtn =
-    document.getElementById("closeCurriculumModal");
+const openModal =
+document.getElementById("openModal");
 
 
-    const form =
-    document.getElementById("curriculumForm");
+const closeModal =
+document.getElementById("closeModal");
 
 
 
-    let curriculumList =
-    JSON.parse(localStorage.getItem("curriculumList")) || [];
+let curriculumList =
+JSON.parse(localStorage.getItem("curriculumList")) || [];
 
 
 
 
-    // OPEN MODAL
+// OPEN MODAL
 
-    openBtn.onclick=function(){
+openModal.addEventListener("click",()=>{
 
-        modal.style.display="flex";
+curriculumModal.style.display="flex";
 
-    };
+});
 
 
 
 
+// CLOSE MODAL
 
-    // CLOSE MODAL
+closeModal.addEventListener("click",()=>{
 
-    closeBtn.onclick=function(){
+curriculumModal.style.display="none";
 
-        modal.style.display="none";
+});
 
-    };
 
 
 
 
 
-    // SAVE SUBJECT
 
-    form.addEventListener("submit",function(e){
+// SAVE CURRICULUM
 
 
-        e.preventDefault();
+curriculumForm.addEventListener("submit",(e)=>{
 
 
+e.preventDefault();
 
-        let subject={
 
 
-            code:
-            document.getElementById("subjectCode").value,
+let subject={
 
 
-            name:
-            document.getElementById("subjectName").value,
+code:
+document.getElementById("subjectCode").value,
 
 
-            department:
-            document.getElementById("subjectDepartment").value,
+name:
+document.getElementById("subjectName").value,
 
 
-            semester:
-            document.getElementById("semester").value,
+department:
+document.getElementById("department").value,
 
 
-            faculty:
-            document.getElementById("facultyName").value,
+semester:
+document.getElementById("semester").value,
 
 
-            credits:
-            document.getElementById("credits").value,
+faculty:
+document.getElementById("facultyName").value,
 
 
-            type:
-            document.getElementById("subjectType").value,
+credits:
+Number(document.getElementById("credits").value),
 
 
-            status:
-            document.getElementById("subjectStatus").value
+hours:
+Number(document.getElementById("hours").value),
 
 
-        };
+type:
+document.getElementById("courseType").value,
 
 
+description:
+document.getElementById("description").value
 
 
-        curriculumList.push(subject);
 
+};
 
 
-        localStorage.setItem(
-            "curriculumList",
-            JSON.stringify(curriculumList)
-        );
 
 
 
-        loadSubjects();
+curriculumList.push(subject);
 
 
-        updateCards();
 
+localStorage.setItem(
 
+"curriculumList",
 
-        form.reset();
+JSON.stringify(curriculumList)
 
+);
 
 
-        modal.style.display="none";
 
 
 
-        alert("Subject Added Successfully");
+loadCurriculum();
 
 
+updateDashboard();
 
-    });
 
 
 
+curriculumForm.reset();
 
 
 
+curriculumModal.style.display="none";
 
-    // DISPLAY TABLE
 
 
-    function loadSubjects(){
+alert(
+"Curriculum Added Successfully"
+);
 
 
-        const table =
-        document.getElementById("curriculumTableBody");
 
+});
 
 
-        table.innerHTML="";
 
 
 
-        if(curriculumList.length===0){
 
 
-            table.innerHTML=`
 
-            <tr>
 
-            <td colspan="8" class="empty">
+// LOAD TABLE
 
-            No Subjects Added
 
-            </td>
+function loadCurriculum(){
 
-            </tr>
 
-            `;
 
+let body =
+document.getElementById(
+"curriculumTableBody"
+);
 
-            return;
 
-        }
 
+body.innerHTML="";
 
 
 
-        curriculumList.forEach((subject,index)=>{
 
+if(curriculumList.length===0){
 
-            let row=document.createElement("tr");
 
 
+body.innerHTML=`
 
-            row.innerHTML=`
+<tr>
 
-            <td>${subject.code}</td>
+<td colspan="9" class="empty">
 
+No Curriculum Added
 
-            <td>${subject.name}</td>
+</td>
 
+</tr>
 
-            <td>${subject.department}</td>
+`;
 
+return;
 
-            <td>${subject.semester}</td>
 
+}
 
-            <td>${subject.faculty}</td>
 
 
-            <td>${subject.credits}</td>
 
 
-            <td>${subject.status}</td>
+curriculumList.forEach((item,index)=>{
 
 
 
-            <td>
+let row=document.createElement("tr");
 
 
-            <button onclick="deleteSubject(${index})">
 
-            <i class="fa-solid fa-trash"></i>
+row.innerHTML=`
 
-            </button>
 
+<td>${item.code}</td>
 
-            </td>
 
+<td>${item.name}</td>
 
-            `;
 
+<td>${item.department}</td>
 
 
-            table.appendChild(row);
+<td>${item.semester}</td>
 
 
+<td>${item.faculty}</td>
 
-        });
 
+<td>${item.credits}</td>
 
-    }
 
+<td>${item.hours}</td>
 
 
+<td>${item.type}</td>
 
 
 
+<td>
 
-    // UPDATE CARDS
 
+<button onclick="deleteCurriculum(${index})">
 
-    function updateCards(){
 
+<i class="fa-solid fa-trash"></i>
 
 
-        document.getElementById("totalSubjects")
-        .innerText =
-        curriculumList.length;
+</button>
 
 
+</td>
 
 
+`;
 
-        document.getElementById("activeSubjects")
-        .innerText =
 
-        curriculumList.filter(
 
-            s=>s.status==="Active"
+body.appendChild(row);
 
-        ).length;
 
 
+});
 
 
 
+}
 
 
-        let departments =
 
-        [
 
-            ...new Set(
 
-                curriculumList.map(
 
-                    s=>s.department
 
-                )
 
-            )
 
-        ];
+// DELETE CURRICULUM
 
 
+window.deleteCurriculum=function(index){
 
-        document.getElementById("departmentCount")
-        .innerText =
-        departments.length;
 
 
+curriculumList.splice(index,1);
 
 
 
+localStorage.setItem(
 
+"curriculumList",
 
-        let credits=0;
+JSON.stringify(curriculumList)
 
+);
 
 
-        curriculumList.forEach(s=>{
 
+loadCurriculum();
 
-            credits += Number(s.credits);
 
+updateDashboard();
 
-        });
 
+};
 
 
-        document.getElementById("creditCount")
-        .innerText =
-        credits;
 
 
 
-    }
 
 
 
 
+// DASHBOARD UPDATE
 
 
+function updateDashboard(){
 
 
-    // DELETE SUBJECT
 
+document.getElementById(
+"totalSubjects"
+).innerText =
+curriculumList.length;
 
-    window.deleteSubject=function(index){
 
 
 
-        if(confirm("Delete this subject?")){
 
+let credits =
+curriculumList.reduce(
 
-            curriculumList.splice(index,1);
+(total,item)=>
 
+total + item.credits,
 
+0
 
-            localStorage.setItem(
+);
 
-                "curriculumList",
 
-                JSON.stringify(curriculumList)
 
-            );
+document.getElementById(
+"totalCredits"
+).innerText =
+credits;
 
 
 
-            loadSubjects();
 
-            updateCards();
 
 
-        }
+let faculty = [
 
+...new Set(
 
-    };
+curriculumList.map(
 
+item=>item.faculty
 
+)
 
+)
 
+];
 
 
 
+document.getElementById(
+"totalFacultyAssigned"
+).innerText =
+faculty.length;
 
-    // SEARCH
 
 
-    document
-    .getElementById("searchSubject")
-    .addEventListener("keyup",function(){
 
 
 
-        let value =
-        this.value.toLowerCase();
 
+let dept=[
 
+...new Set(
 
-        let rows =
-        document.querySelectorAll(
-            "#curriculumTableBody tr"
-        );
+curriculumList.map(
 
+item=>item.department
 
+)
 
-        rows.forEach(row=>{
+)
 
+];
 
-            row.style.display =
 
-            row.innerText
-            .toLowerCase()
-            .includes(value)
 
-            ?
+document.getElementById(
+"totalDepartments"
+).innerText =
+dept.length;
 
-            ""
 
-            :
 
-            "none";
+}
 
 
 
-        });
 
 
 
-    });
 
 
 
+// SEARCH SUBJECT
 
 
+document
+.getElementById("searchSubject")
+.addEventListener("input",(e)=>{
 
 
+let value =
+e.target.value.toLowerCase();
 
 
-    // DEPARTMENT FILTER
 
+let rows =
+document.querySelectorAll(
+"#curriculumTableBody tr"
+);
 
-    document
-    .getElementById("filterDepartment")
-    .addEventListener("change",function(){
 
 
+rows.forEach(row=>{
 
-        let value=this.value;
 
+row.style.display =
+row.innerText
+.toLowerCase()
+.includes(value)
 
+?
 
-        let rows =
-        document.querySelectorAll(
-            "#curriculumTableBody tr"
-        );
+""
 
+:
 
+"none";
 
-        rows.forEach(row=>{
 
+});
 
-            if(value===""){
 
 
-                row.style.display="";
+});
 
-            }
 
-            else{
 
 
-                row.style.display =
 
-                row.innerText.includes(value)
 
-                ?
 
-                ""
 
-                :
+// FILTER DEPARTMENT
 
-                "none";
 
+document
+.getElementById("filterDepartment")
+.addEventListener("change",(e)=>{
 
-            }
 
+let value =
+e.target.value;
 
 
-        });
 
+let rows =
+document.querySelectorAll(
+"#curriculumTableBody tr"
+);
 
 
-    });
 
+rows.forEach(row=>{
 
 
+if(value===""){
 
+row.style.display="";
 
+}
 
+else{
 
 
+row.style.display =
+row.innerText.includes(value)
 
-    // EXPORT CSV
+?
 
+""
 
-    document
-    .getElementById("exportCurriculumBtn")
-    .onclick=function(){
+:
 
+"none";
 
 
-        let csv =
+}
 
-        "Code,Subject Name,Department,Semester,Faculty,Credits,Status\n";
 
 
+});
 
 
-        curriculumList.forEach(s=>{
+});
 
 
-            csv +=
 
-            `${s.code},${s.name},${s.department},${s.semester},${s.faculty},${s.credits},${s.status}\n`;
 
 
-        });
 
 
+loadCurriculum();
 
-
-
-        let file =
-
-        new Blob(
-
-            [csv],
-
-            {type:"text/csv"}
-
-        );
-
-
-
-
-        let link =
-        document.createElement("a");
-
-
-
-        link.href =
-        URL.createObjectURL(file);
-
-
-
-        link.download =
-        "curriculum.csv";
-
-
-
-        link.click();
-
-
-
-    };
-
-
-
-
-
-
-    loadSubjects();
-
-    updateCards();
+updateDashboard();
 
 
 
